@@ -1,0 +1,348 @@
+<Window x:Class="PKUDesktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PKU Desktop · 北京大学桌面客户端"
+        Width="1360"
+        Height="860"
+        MinWidth="960"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="15"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="32" />
+        </Grid.RowDefinitions>
+
+        <!-- Main Split Workspace -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="246" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Refined Left Sidebar -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource SidebarBgBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="0,0,1,0">
+                <Grid x:Name="SidebarInnerGrid" Margin="10,12,10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- PKU Red Gradient Brand Header -->
+                    <Border x:Name="BrandHeaderBorder"
+                            Grid.Row="0"
+                            CornerRadius="12"
+                            Padding="10,9"
+                            BorderBrush="#2AFFFFFF"
+                            BorderThickness="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#A81326" Offset="0" />
+                                <GradientStop Color="#7A0614" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition x:Name="BrandTextColumn" Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border x:Name="BrandBadge"
+                                    Grid.Column="0"
+                                    Width="30"
+                                    Height="30"
+                                    CornerRadius="9"
+                                    Background="#24FFFFFF"
+                                    Margin="0,0,9,0"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="PKU"
+                                           Foreground="White"
+                                           FontSize="12"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+
+                            <StackPanel x:Name="BrandTextPanel"
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="PKU Desktop"
+                                           Foreground="White"
+                                           FontSize="16.5"
+                                           FontWeight="Bold" />
+                                <TextBlock Text="未名集成工作台"
+                                           Foreground="#F5CDD2"
+                                           FontSize="12.5"
+                                           Margin="0,1,0,0" />
+                            </StackPanel>
+
+                            <Button x:Name="CollapseButton"
+                                    Grid.Column="2"
+                                    Width="26"
+                                    Height="26"
+                                    Content="◀"
+                                    Foreground="White"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Cursor="Hand"
+                                    ToolTip="折叠 / 展开侧边栏"
+                                    Click="CollapseButton_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Bd" Background="#22FFFFFF" CornerRadius="7">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#3CFFFFFF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Compact Pill Navigation Control Bar (Back / Forward / Reload / Autofill) -->
+                    <Border Grid.Row="1"
+                            Margin="0,10,0,8"
+                            Padding="4"
+                            CornerRadius="10"
+                            Background="{DynamicResource SurfaceBgBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="1">
+                        <Grid x:Name="NavControlGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <Button x:Name="BackButton"
+                                    Grid.Row="0" Grid.Column="0"
+                                    Content="←"
+                                    Style="{StaticResource ControlIconButtonStyle}"
+                                    ToolTip="后退 (Alt+Left)"
+                                    Click="BackButton_Click" />
+                            <Button x:Name="ForwardButton"
+                                    Grid.Row="0" Grid.Column="1"
+                                    Content="→"
+                                    Style="{StaticResource ControlIconButtonStyle}"
+                                    ToolTip="前进 (Alt+Right)"
+                                    Click="ForwardButton_Click" />
+                            <Button x:Name="ReloadButton"
+                                    Grid.Row="0" Grid.Column="2"
+                                    Content="↻"
+                                    Style="{StaticResource ControlIconButtonStyle}"
+                                    ToolTip="刷新当前页面 (Ctrl+R)"
+                                    Click="ReloadButton_Click" />
+                            <Button x:Name="AutofillButton"
+                                    Grid.Row="0" Grid.Column="3"
+                                    Content="⚡"
+                                    Style="{StaticResource ControlIconButtonStyle}"
+                                    ToolTip="一键填入账号与密码（IAAA / 网关 / 邮箱，不自动提交）"
+                                    Click="AutofillButton_Click" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Scrollable Campus Module List -->
+                    <ScrollViewer Grid.Row="2"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Background="Transparent">
+                        <StackPanel x:Name="NavStackPanel" Margin="0,2,0,6" />
+                    </ScrollViewer>
+
+                    <!-- Bottom Utility Controls -->
+                    <StackPanel Grid.Row="3" Margin="0,6,0,0">
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="2,0,2,8" />
+                        <Button x:Name="ManageSitesButton"
+                                Content="＋  管理站点"
+                                Style="{StaticResource SidebarFooterButtonStyle}"
+                                Margin="0,0,0,5"
+                                ToolTip="添加、排序或编辑侧边栏常用站点"
+                                Click="ManageSitesButton_Click" />
+                        <Button x:Name="SettingsButton"
+                                Content="⚙  账号与设置"
+                                Style="{StaticResource SidebarFooterButtonStyle}"
+                                Margin="0,0,0,5"
+                                ToolTip="配置 IAAA 凭据、PKU-Art 美化、暗色同步与 LRU 缓存"
+                                Click="SettingsButton_Click" />
+                        <Button x:Name="ThemeButton"
+                                Content="☀  浅色模式"
+                                Style="{StaticResource SidebarFooterButtonStyle}"
+                                ToolTip="一键切换深色 / 浅色外观（同步标题栏与全部网页）"
+                                Click="ThemeButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Clean Right Content Area -->
+            <Grid Grid.Column="1" Background="{DynamicResource WindowBgBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Collapsible Quick Address Bar (Hidden by default; press Ctrl+L to open) -->
+                <Border x:Name="QuickAddressBar"
+                        Grid.Row="0"
+                        Visibility="Collapsed"
+                        Background="{DynamicResource SidebarBgBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="AddressBox"
+                                 Grid.Column="0"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 KeyDown="AddressBox_KeyDown" />
+                        <Button Grid.Column="1"
+                                Content="↗ 外部打开"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Padding="12,6"
+                                Margin="8,0,0,0"
+                                Click="OpenExternalButton_Click" />
+                        <Button Grid.Column="2"
+                                Content="✕"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Padding="12,6"
+                                Margin="6,0,0,0"
+                                ToolTip="隐藏地址栏 (Esc)"
+                                Click="HideAddressBarButton_Click" />
+                    </Grid>
+                </Border>
+
+                <!-- In-Module Child Tab Strip (Auto-hidden when only 1 page is open in current module) -->
+                <Border x:Name="SubTabBarBorder"
+                        Grid.Row="1"
+                        Visibility="Collapsed"
+                        Background="{DynamicResource SidebarBgBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,6,12,0">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="SubTabPanel" Orientation="Horizontal" />
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Sleek 2px Top Loading Indicator (Centered in top gutter above ContentCard) -->
+                <ProgressBar x:Name="LoadingBar"
+                             Grid.Row="2"
+                             VerticalAlignment="Top"
+                             Height="2"
+                             Margin="24,5,26,0"
+                             Panel.ZIndex="10"
+                             IsIndeterminate="True"
+                             Visibility="Collapsed"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Foreground="{DynamicResource AccentBrush}" />
+
+                <!-- Inset Rounded Web Card: separates app chrome from whatever site is loaded -->
+                <Border x:Name="ContentCard"
+                        Grid.Row="2"
+                        Margin="12,12,14,12"
+                        CornerRadius="12"
+                        Background="{DynamicResource WindowBgBrush}"
+                        BorderBrush="{DynamicResource BorderStrongBrush}"
+                        BorderThickness="1">
+                    <Grid x:Name="ContentCardInner" SizeChanged="ContentCardInner_SizeChanged">
+                        <!-- LRU WebView2 Host Container -->
+                        <Grid x:Name="WebContentHost" Background="{DynamicResource WindowBgBrush}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Refined 32px Status Bar -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource StatusBarBgBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="StatusText"
+                           Grid.Column="0"
+                           Text="就绪"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontSize="14.5"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+
+                <Button x:Name="OpenDownloadDirButton"
+                        Grid.Column="1"
+                        Content="📂 打开下载目录"
+                        Visibility="Collapsed"
+                        VerticalAlignment="Center"
+                        Background="Transparent"
+                        Foreground="{DynamicResource NavActiveIndicatorBrush}"
+                        BorderThickness="0"
+                        FontSize="14.5"
+                        Cursor="Hand"
+                        Margin="10,0"
+                        Click="OpenDownloadDirButton_Click" />
+
+                <TextBlock x:Name="CacheBadgeText"
+                           Grid.Column="2"
+                           Text="瞬切缓存 0/3"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="10,0"
+                           ToolTip="左侧带绿点的模块保存在内存中，点击可 0ms 瞬切无白屏" />
+
+                <TextBlock x:Name="CredentialBadgeText"
+                           Grid.Column="3"
+                           Text="🔓 未配置凭据"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontSize="14.5"
+                           VerticalAlignment="Center"
+                           Margin="8,0" />
+
+                <Button Grid.Column="4"
+                        Content="↗"
+                        Width="28"
+                        Height="24"
+                        Background="Transparent"
+                        Foreground="{DynamicResource TextSecondaryBrush}"
+                        BorderThickness="0"
+                        FontSize="15"
+                        Cursor="Hand"
+                        ToolTip="在系统默认浏览器中打开当前页面"
+                        Click="OpenExternalButton_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

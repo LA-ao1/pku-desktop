@@ -1,0 +1,95 @@
+<Window x:Class="PKUDesktop.Views.SitesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="管理侧边栏站点 · PKU Desktop"
+        Width="740"
+        Height="530"
+        MinWidth="680"
+        MinHeight="480"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="15">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="264" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column: Site List -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="SitesListBox"
+                         Grid.Row="0"
+                         Style="{StaticResource ModernListBoxStyle}"
+                         ItemContainerStyle="{StaticResource ModernListBoxItemStyle}"
+                         SelectionChanged="SitesListBox_SelectionChanged" />
+
+                <Grid Grid.Row="1" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="＋ 新增" Style="{StaticResource ModernButtonStyle}" Padding="11,6" Click="AddButton_Click" />
+                    <Button Grid.Column="1" Content="删除" Style="{StaticResource ModernButtonStyle}" Padding="11,6" Margin="6,0,0,0" Click="DeleteButton_Click" />
+                    <Button Grid.Column="3" Content="↑" Style="{StaticResource ModernButtonStyle}" Padding="10,6" Click="MoveUpButton_Click" />
+                    <Button Grid.Column="4" Content="↓" Style="{StaticResource ModernButtonStyle}" Padding="10,6" Margin="6,0,0,0" Click="MoveDownButton_Click" />
+                </Grid>
+            </Grid>
+
+            <!-- Right Column: Site Editor -->
+            <Border Grid.Column="2" Style="{StaticResource SettingsCardStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="站点信息编辑" FontSize="17.5" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+                        <TextBlock Text="名称" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                        <TextBox x:Name="NameBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,10" />
+
+                        <TextBlock Text="网址" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                        <TextBox x:Name="UrlBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,10" />
+
+                        <TextBlock Text="图标（Emoji）" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                        <TextBox x:Name="IconBox" Style="{StaticResource ModernTextBoxStyle}" MaxLength="4" Margin="0,0,0,10" />
+
+                        <TextBlock Text="备注说明（悬停提示）" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                        <TextBox x:Name="DescBox" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,14" />
+
+                        <Button Content="应用当前项修改"
+                                Style="{StaticResource ModernButtonStyle}"
+                                HorizontalAlignment="Right"
+                                Click="ApplyItemButton_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="1" Margin="0,14,0,0">
+            <Button Content="恢复默认站点"
+                    Style="{StaticResource ModernButtonStyle}"
+                    HorizontalAlignment="Left"
+                    Click="ResetButton_Click" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Style="{StaticResource ModernButtonStyle}" MinWidth="90" IsCancel="True" Click="CancelButton_Click" />
+                <Button Content="保存并生效" Style="{StaticResource AccentButtonStyle}" MinWidth="116" Margin="8,0,0,0" Click="SaveButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

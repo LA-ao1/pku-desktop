@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>PKUDesktop</AssemblyName>
+    <RootNamespace>PKUDesktop</RootNamespace>
+    <ApplicationIcon>Assets\pku_desktop.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Company>PKUDesktop</Company>
+    <Product>PKU Desktop</Product>
+    <Authors>LA-ao1</Authors>
+    <Description>Peking University integrated desktop client built with WPF and Microsoft Edge WebView2.</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/LA-ao1/pku-desktop</RepositoryUrl>
+    <DefaultItemExcludes>$(DefaultItemExcludes);PKUDesktop.Tests\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3240.44" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\pku_art_styles.js" LogicalName="PKUDesktop.Assets.pku_art_styles.js" />
+    <EmbeddedResource Include="Assets\pku_art_features.js" LogicalName="PKUDesktop.Assets.pku_art_features.js" />
+    <EmbeddedResource Include="Assets\pku_desktop.ico" LogicalName="PKUDesktop.Assets.pku_desktop.ico" />
+    <EmbeddedResource Include="Assets\pku_home.jpg" LogicalName="PKUDesktop.Assets.pku_home.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\pku-art-icons\*.svg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
