@@ -102,6 +102,9 @@ public class CoreTests
         Assert.Contains("pku-theme", bootstrap);
         Assert.Contains("www.lib.pku.edu.cn", bootstrap);
         Assert.Contains(".detail_nav_bg .st0", bootstrap);
+        Assert.Contains(".wrap_mode06::before", bootstrap);
+        Assert.Contains(".footer_3 .item", bootstrap);
+        Assert.Contains(".backToOldFix", bootstrap);
         Assert.DoesNotContain(".banner_open_time { top:", bootstrap);
         Assert.Contains("border-radius: 14px", bootstrap);
         Assert.DoesNotContain("DarkReader", bootstrap);
