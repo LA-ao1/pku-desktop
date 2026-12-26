@@ -322,8 +322,24 @@ public class CoreTests
         var stage2 = PkuArtEngine.BuildStage2FeaturesScript();
         Assert.DoesNotContain("JWT_STORAGE_KEY", stage2);
         Assert.DoesNotContain("PKU_ART_DIRECT_DOWNLOAD_JWT", stage2);
+        Assert.Contains("const originalSend = XMLHttpRequest.prototype.send;", stage2);
+        Assert.DoesNotContain("originalSetRequestHeader", stage2);
         Assert.Contains("safeDownloadHref", stage2);
         Assert.Contains("parsedDownload.protocol === \"http:\"", stage2);
+
+        Assert.Contains("#courseMenuPalette_contents>li:not(.divider)", stage1);
+        Assert.Contains("overflow:visible!important", stage1);
+        Assert.Contains("border-top:none!important", stage1);
+        Assert.Contains("top:60px!important;left:0!important;bottom:0!important", stage1);
+        Assert.Contains("classin\\S*$/i", stage1);
+        Assert.Contains("white-space:nowrap!important", stage1);
+        Assert.Contains("height:calc(100vh - 68px)!important", stage1);
+        Assert.Contains("font-size:clamp(14px,1.9vw,18pt)!important", stage1);
+        Assert.Contains("nav.navigationPane:after{display:none!important", stage1);
+        Assert.Contains("#menuWrap>.menuWrap-inner", stage1);
+        Assert.Contains("forceUncollapseStyles", stage2);
+        Assert.Contains("fixVideoPlayLayout", stage2);
+        Assert.Contains("iframe[src*=\\\"onlineroomse\\\" i]", stage1);
     }
 
     [Fact]

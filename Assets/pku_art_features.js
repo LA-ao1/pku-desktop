@@ -119,18 +119,63 @@
       if (!/^https:\/\/course\.pku\.edu\.cn\//.test(window.location.href)) {
         return;
       }
+      let clickAttempts = 0;
+      const forceUncollapseStyles = () => {
+        const selectors = [
+          "#navigationPane",
+          "#menuWrap",
+          "#menuWrap > .menuWrap-inner",
+          "#courseMenuPalette",
+          "#courseMenuPalette_contents",
+          "#courseMenuPalette .navPaletteContent"
+        ];
+        for (const sel of selectors) {
+          const el = document.querySelector(sel);
+          if (!el) continue;
+          if (el.style.display === "none") el.style.display = "block";
+          if (el.style.visibility === "hidden") el.style.visibility = "visible";
+          if (el.style.opacity === "0") el.style.opacity = "1";
+          if (el.style.height === "0px") el.style.height = "auto";
+        }
+      };
       const resetNavigationPane = () => {
         const navigationPane = document.getElementById("navigationPane");
         if (navigationPane && navigationPane.classList.contains("navcollapsed")) {
-          const puller = document.getElementById("menuPuller");
-          if (puller) {
-            puller.click();
-            console.log("[PKU Art] sidebar reseted by auto click at " + ( new Date()).toLocaleString());
+          if (clickAttempts < 3) {
+            const puller = document.getElementById("menuPuller");
+            if (puller) {
+              clickAttempts += 1;
+              puller.click();
+              console.log("[PKU Art] sidebar reseted by auto click at " + (new Date()).toLocaleString());
+            }
           }
+          navigationPane.classList.remove("navcollapsed");
         }
+        forceUncollapseStyles();
       };
       resetNavigationPane();
+      window.addEventListener("load", resetNavigationPane, { once: true });
       window.addEventListener("resize", resetNavigationPane);
+      setTimeout(resetNavigationPane, 150);
+      setTimeout(resetNavigationPane, 500);
+      setTimeout(resetNavigationPane, 1200);
+      const navPane = document.getElementById("navigationPane");
+      if (navPane) {
+        let scheduled = false;
+        const navObserver = new MutationObserver(() => {
+          if (scheduled) return;
+          scheduled = true;
+          requestAnimationFrame(() => {
+            scheduled = false;
+            if (navPane.classList.contains("navcollapsed")) {
+              resetNavigationPane();
+            } else {
+              forceUncollapseStyles();
+            }
+          });
+        });
+        navObserver.observe(navPane, { attributes: true, attributeFilter: ["class", "style"] });
+      }
     }
     function removeCourseSerialNumbers() {
       const url = window.location.href;
@@ -575,6 +620,7 @@
       const url = window.location.href;
       if (!/^https:\/\/onlineroomse\.pku\.edu\.cn\/player\?course_id\S*$/.test(url)) return;
       console.log("[PKU Art] Injected directDownload() at " + ( new Date()).toLocaleString());
+      const originalSend = XMLHttpRequest.prototype.send;
       let downloadUrl = "";
       let downloadJson = "";
       let courseName = "";
@@ -584,52 +630,57 @@
       let isHls = false;
       const RELOAD_ATTEMPTS_KEY = "PKU_ART_DIRECT_DOWNLOAD_RELOAD_ATTEMPTS";
       const MAX_RELOAD_ATTEMPTS = 3;
-      XMLHttpRequest.prototype.send = function() {
-        this.addEventListener("load", function() {
-          var _b, _c, _d;
-          if (this.responseURL.includes("get-sub-info-by-auth-data")) {
-            try {
-              downloadJson = JSON.parse(this.response);
-            } catch (error) {
-              console.error("[PKU Art] 录播信息解析失败", error);
-              return;
-            }
-            if (!((_c = (_b = downloadJson == null ? void 0 : downloadJson.list) == null ? void 0 : _b[0]) == null ? void 0 : _c.sub_content)) {
-              console.warn("[PKU Art] 录播信息中缺少可下载资源", downloadJson);
-              downloadJson = "";
-              return;
-            }
-            try {
-              sessionStorage.removeItem(RELOAD_ATTEMPTS_KEY);
-            } catch (error) {
-              console.warn("[PKU Art] 无法清除重载计数", error);
-            }
-            console.log("[PKU Art] XHR 响应结果：\n", downloadJson);
-            courseName = downloadJson.list[0].title;
-            subTitle = downloadJson.list[0].sub_title;
-            lecturerName = downloadJson.list[0].lecturer_name;
-            try {
-              const filmContent = JSON.parse(downloadJson.list[0].sub_content);
-              const playback = filmContent.save_playback;
-              const contents = playback == null ? void 0 : playback.contents;
-              const firstSource = Array.isArray(contents) ? ((_d = contents[0]) == null ? void 0 : _d.preview) || contents[0] : contents;
-              downloadUrl = typeof firstSource === "string" ? firstSource : "";
-              if (!downloadUrl) {
-                throw new Error("录播资源地址为空");
+      const patchedSend = function() {
+        try {
+          this.addEventListener("load", function() {
+            var _b, _c, _d;
+            if ((this.responseURL || "").includes("get-sub-info-by-auth-data")) {
+              try {
+                downloadJson = typeof this.response === "string" ? JSON.parse(this.response) : this.response;
+              } catch (error) {
+                console.error("[PKU Art] 录播信息解析失败", error);
+                return;
               }
-              isHls = (playback == null ? void 0 : playback.is_m3u8) === "yes" || /\.m3u8(?:$|\?)/i.test(downloadUrl);
-              fileName = sanitizeFileName(
-                `${courseName} - ${subTitle} - ${lecturerName}.${isHls ? "ts" : "mp4"}`
-              );
-              console.log("[PKU Art] 下载链接解析成功：\n", downloadUrl);
-            } catch (error) {
-              console.error("[PKU Art] 录播资源地址解析失败", error);
-              downloadJson = "";
+              if (!((_c = (_b = downloadJson == null ? void 0 : downloadJson.list) == null ? void 0 : _b[0]) == null ? void 0 : _c.sub_content)) {
+                console.warn("[PKU Art] 录播信息中缺少可下载资源", downloadJson);
+                downloadJson = "";
+                return;
+              }
+              try {
+                sessionStorage.removeItem(RELOAD_ATTEMPTS_KEY);
+              } catch (error) {
+                console.warn("[PKU Art] 无法清除重载计数", error);
+              }
+              console.log("[PKU Art] XHR 响应结果：\n", downloadJson);
+              courseName = downloadJson.list[0].title;
+              subTitle = downloadJson.list[0].sub_title;
+              lecturerName = downloadJson.list[0].lecturer_name;
+              try {
+                const filmContent = JSON.parse(downloadJson.list[0].sub_content);
+                const playback = filmContent.save_playback;
+                const contents = playback == null ? void 0 : playback.contents;
+                const firstSource = Array.isArray(contents) ? ((_d = contents[0]) == null ? void 0 : _d.preview) || contents[0] : contents;
+                downloadUrl = typeof firstSource === "string" ? firstSource : "";
+                if (!downloadUrl) {
+                  throw new Error("录播资源地址为空");
+                }
+                isHls = (playback == null ? void 0 : playback.is_m3u8) === "yes" || /\.m3u8(?:$|\?)/i.test(downloadUrl);
+                fileName = sanitizeFileName(
+                  `${courseName} - ${subTitle} - ${lecturerName}.${isHls ? "ts" : "mp4"}`
+                );
+                console.log("[PKU Art] 下载链接解析成功：\n", downloadUrl);
+              } catch (error) {
+                console.error("[PKU Art] 录播资源地址解析失败", error);
+                downloadJson = "";
+              }
             }
-          }
-        });
-        originalSend.apply(this, arguments);
+          });
+        } catch (err) {
+          console.warn("[PKU Art] XHR 监听挂载失败", err);
+        }
+        return originalSend.apply(this, arguments);
       };
+      XMLHttpRequest.prototype.send = patchedSend;
       const INJECTION_OBSERVATION_MS = 3e3;
       const didCaptureDownloadInfo = await new Promise((resolve) => {
         const injectionStartTime = Date.now();
@@ -666,8 +717,9 @@
           }
         }, 500);
       });
-      XMLHttpRequest.prototype.send = originalSend;
-      XMLHttpRequest.prototype.setRequestHeader = originalSetRequestHeader;
+      if (XMLHttpRequest.prototype.send === patchedSend) {
+        XMLHttpRequest.prototype.send = originalSend;
+      }
       if (!didCaptureDownloadInfo || !downloadJson) {
         return;
       }
@@ -1075,6 +1127,48 @@
           }
         }
       });
+    }
+    function fixVideoPlayLayout() {
+      if (!/^https:\/\/course\.pku\.edu\.cn\/webapps\/\S*playVideo\S*$/i.test(window.location.href)) {
+        return;
+      }
+      const apply = () => {
+        const frames = document.querySelectorAll("iframe");
+        frames.forEach((frame) => {
+          const src = (frame.getAttribute("src") || "").trim().toLowerCase();
+          const idName = `${frame.id || ""} ${frame.name || ""}`;
+          const isVideoSrc = /onlineroomse|player|livingroom|video/.test(src);
+          const isHiddenOrBlank = !src || src === "about:blank"
+            || frame.getAttribute("width") === "0" || frame.getAttribute("height") === "0"
+            || /session|hidden|blank/i.test(idName);
+          if (isHiddenOrBlank && !isVideoSrc) {
+            frame.style.setProperty("display", "none", "important");
+            frame.style.setProperty("height", "0", "important");
+            frame.style.setProperty("min-height", "0", "important");
+            return;
+          }
+          if (isVideoSrc || frame.closest("#containerdiv")) {
+            frame.style.setProperty("display", "block", "important");
+            frame.style.setProperty("width", "100%", "important");
+            frame.style.setProperty("max-width", "100%", "important");
+            frame.style.setProperty("height", "calc(100vh - 68px)", "important");
+            frame.style.setProperty("min-height", "480px", "important");
+          }
+        });
+        const playerFrame = document.querySelector(
+          "iframe[src*='onlineroomse' i], iframe[src*='player' i], iframe[src*='livingroom' i], #containerdiv iframe, #content iframe"
+        );
+        if (playerFrame) {
+          const rect = playerFrame.getBoundingClientRect();
+          if (rect.top > 180) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 64), behavior: "instant" });
+          }
+        }
+      };
+      apply();
+      window.addEventListener("load", apply, { once: true });
+      setTimeout(apply, 150);
+      setTimeout(apply, 600);
     }
     function redirectGlobalMoreLink() {
       if (!/^https:\/\/course\.pku\.edu\.cn\//.test(window.location.href)) {
@@ -1748,7 +1842,12 @@
 
     const safeRun = (label, fn) => {
       try {
-        fn();
+        const result = fn();
+        if (result && typeof result.catch === "function") {
+          result.catch((err) => {
+            console.warn(`[PKU Desktop] PKU-Art async feature ${label} error:`, err);
+          });
+        }
       } catch (err) {
         console.warn(`[PKU Desktop] PKU-Art feature ${label} error:`, err);
       }
@@ -1768,6 +1867,7 @@
       if (host === "course.pku.edu.cn") {
         safeRun("initializeLogoNavigation", initializeLogoNavigation);
         safeRun("ensureSidebarVisible", ensureSidebarVisible);
+        safeRun("fixVideoPlayLayout", fixVideoPlayLayout);
         safeRun("removeCourseSerialNumbers", removeCourseSerialNumbers);
         safeRun("redirectGlobalMoreLink", redirectGlobalMoreLink);
         safeRun("enableDirectOpenLinks", enableDirectOpenLinks);
