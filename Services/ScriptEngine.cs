@@ -478,8 +478,14 @@ public static class ScriptEngine
         body:has(.ibox-content) .ibox-title { height: auto !important; padding: 14px 24px 10px !important; background: transparent !important; border-bottom: 1px solid ${navBorder} !important; }
         body:has(.ibox-content) .ibox-title h5 { float: none !important; border-radius: 8px !important; padding: 0 16px !important; height: 32px !important; line-height: 32px !important; font-size: 14px !important; font-weight: 600 !important; background-color: ${btnBg} !important; margin: 0 !important; }
         body:has(.ibox-content) .ibox-content { height: auto !important; overflow: visible !important; padding: 20px 24px 32px !important; background: transparent !important; }
-        body:has(.ibox-content) .ibox-content > .row:first-of-type { display: flex !important; flex-wrap: wrap !important; row-gap: 14px !important; margin-bottom: 16px !important; }
-        body:has(.ibox-content) .ibox-content > .row:first-of-type > [class*="col-"] { flex: 1 1 260px !important; max-width: none !important; }
+        body:has(.ibox-content) .ibox-content > .row:first-of-type:has(.card):not(:has(input)) { display: flex !important; flex-wrap: wrap !important; row-gap: 14px !important; margin-bottom: 16px !important; }
+        body:has(.ibox-content) .ibox-content > .row:first-of-type:has(.card):not(:has(input)) > [class*="col-"] { flex: 1 1 260px !important; max-width: none !important; }
+        body:has(.ibox-content) .ibox-content .row:has(input[type="text"], input[type="search"], input:not([type])):has(button, .btn) { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 10px !important; margin-bottom: 18px !important; }
+        body:has(.ibox-content) .ibox-content .row:has(input) > [class*="col-"]:has(> button, > .btn):not(:has(input)) { flex: 0 0 auto !important; width: auto !important; max-width: none !important; padding: 0 !important; }
+        body:has(.ibox-content) .ibox-content .row:has(input) > [class*="col-"]:has(input) { flex: 1 1 240px !important; max-width: 480px !important; width: auto !important; padding: 0 !important; }
+        body:has(.ibox-content) .ibox-content .row:has(input) input { height: 38px !important; padding: 0 14px !important; font-size: 14px !important; }
+        body:has(.ibox-content) .ibox-content .btn, body:has(.ibox-content) .ibox-content button { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; white-space: nowrap !important; width: auto !important; min-width: max-content !important; min-height: 36px !important; padding: 6px 14px !important; font-size: 13.5px !important; line-height: 1.2 !important; }
+        body:has(.ibox-content) .ibox-content .btn + .btn, body:has(.ibox-content) .ibox-content button + button { margin-left: 8px !important; }
         body:has(.ibox-content) .ibox-content .card { margin-bottom: 16px !important; overflow: hidden !important; }
         body:has(.ibox-content) .ibox-content .card-header { padding: 12px 18px !important; border-bottom: 1px solid ${navBorder} !important; }
         body:has(.ibox-content) .ibox-content .card-header .card-title { font-size: 15px !important; font-weight: 600 !important; color: ${dark ? "#F07182" : "#9A0E22"} !important; }
