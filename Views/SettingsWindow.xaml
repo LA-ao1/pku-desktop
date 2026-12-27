@@ -1,50 +1,105 @@
 <Window x:Class="PKUDesktop.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="账号与偏好设置 · PKU Desktop"
-        Width="620"
-        Height="700"
+        Width="636"
+        Height="720"
         MinWidth="560"
-        MinHeight="520"
+        MinHeight="540"
+        WindowStyle="SingleBorderWindow"
         ResizeMode="CanResize"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource WindowBgBrush}"
         Foreground="{DynamicResource TextPrimaryBrush}"
-        FontFamily="Microsoft YaHei UI, Segoe UI"
-        FontSize="15">
-    <Grid Margin="18">
+        FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI"
+        FontSize="13.5"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="46"
+                            CornerRadius="0"
+                            GlassFrameThickness="0"
+                            ResizeBorderThickness="6"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid Background="{DynamicResource WindowBgBrush}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="46" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="0,0,10,0">
-                <!-- Card 1: Windows Credential Vault -->
-                <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
+        <!-- Custom Frameless Dialog Header -->
+        <Border Grid.Row="0"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="18,0,10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource AccentBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <TextBlock Text="账号与偏好设置"
+                               FontSize="14.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Style="{StaticResource WindowCloseButtonStyle}"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        ToolTip="关闭"
+                        Click="CancelButton_Click">
+                    <Path Width="10" Height="10" Stretch="Uniform"
+                          Data="M2 2 L10 10 M10 2 L2 10"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.25"
+                          StrokeStartLineCap="Round" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Scrollable Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,16,12,8">
+            <StackPanel Margin="0,0,6,0">
+                <!-- Section 1: IAAA Credential Vault -->
+                <TextBlock Text="身份认证凭据"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Margin="4,0,0,7" />
+
+                <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,16">
                     <StackPanel>
                         <TextBlock Text="IAAA 统一身份认证账号"
-                                   FontSize="17.5"
+                                   FontSize="14.5"
                                    FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Text="账号与密码通过 Win32 API 加密写入 Windows 凭据管理器，绝不保存明文文件。"
-                                   FontSize="14.5"
+                                   FontSize="12.5"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextSecondaryBrush}"
-                                   Margin="0,3,0,12" />
+                                   Margin="0,3,0,14" />
 
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="98" />
+                                <ColumnDefinition Width="86" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="学号 / 账号" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                             <TextBox x:Name="UsernameBox" Grid.Column="1" Style="{StaticResource ModernTextBoxStyle}" />
                         </Grid>
 
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="98" />
+                                <ColumnDefinition Width="86" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="登录密码" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -52,11 +107,11 @@
                         </Grid>
 
                         <TextBlock x:Name="CredStatusText"
-                                   FontSize="14.5"
-                                   Margin="98,0,0,10"
+                                   FontSize="12.5"
+                                   Margin="86,0,0,12"
                                    TextWrapping="Wrap" />
 
-                        <StackPanel Orientation="Horizontal" Margin="98,0,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="86,0,0,0">
                             <Button Content="保存到系统凭据库"
                                     Style="{StaticResource AccentButtonStyle}"
                                     Click="SaveCredButton_Click" />
@@ -68,39 +123,75 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Card 2: Automation & Visual Polish -->
-                <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,12">
-                    <StackPanel>
-                        <TextBlock Text="自动登录、网页美化与主题同步"
-                                   FontSize="17.5"
-                                   FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                   Margin="0,0,0,8" />
+                <!-- Section 2: Appearance, Automation & Network -->
+                <TextBlock Text="外观、美化与行为"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Margin="4,0,0,7" />
 
+                <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,16">
+                    <StackPanel>
                         <CheckBox x:Name="AutoLoginCheck"
+                                  Style="{StaticResource ToggleSwitchCheckBoxStyle}"
                                   Checked="AutoLoginCheck_Changed"
                                   Unchecked="AutoLoginCheck_Changed">
-                            <TextBlock Text="访问 IAAA 登录页时自动填入账号与密码" TextWrapping="Wrap" />
-                        </CheckBox>
-                        <CheckBox x:Name="AutoSubmitCheck">
-                            <TextBlock Text="填入后自动点击登录按钮（默认关闭，推荐手动确认登录）" TextWrapping="Wrap" />
-                        </CheckBox>
-                        <CheckBox x:Name="PkuArtCheck">
-                            <TextBlock Text="启用内置 PKU-Art 美化（教学网、选课网、IAAA 认证页）" TextWrapping="Wrap" />
-                        </CheckBox>
-                        <CheckBox x:Name="WebDarkSyncCheck">
-                            <TextBlock Text="全部网页跟随客户端深色 / 浅色模式实时切换（零闪烁）" TextWrapping="Wrap" />
-                        </CheckBox>
-                        <CheckBox x:Name="BypassProxyCheck">
-                            <TextBlock Text="校园直连模式（绕过系统代理，防止选课网/云学堂超时，重启生效）" TextWrapping="Wrap" />
-                        </CheckBox>
-                        <CheckBox x:Name="TrayCheck">
-                            <TextBlock Text="点击关闭按钮时最小化到系统托盘" TextWrapping="Wrap" />
+                            <StackPanel>
+                                <TextBlock Text="自动填入 IAAA 登录表单" FontWeight="Medium" />
+                                <TextBlock Text="访问统一身份认证页时自动填写已保存的学号与密码" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
                         </CheckBox>
 
-                        <Grid Margin="0,12,0,0">
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4" />
+
+                        <CheckBox x:Name="AutoSubmitCheck" Style="{StaticResource ToggleSwitchCheckBoxStyle}">
+                            <StackPanel>
+                                <TextBlock Text="填入后自动点击登录按钮" FontWeight="Medium" />
+                                <TextBlock Text="默认关闭，推荐手动确认后再提交登录" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4" />
+
+                        <CheckBox x:Name="PkuArtCheck" Style="{StaticResource ToggleSwitchCheckBoxStyle}">
+                            <StackPanel>
+                                <TextBlock Text="启用内置现代网页美化主题" FontWeight="Medium" />
+                                <TextBlock Text="为教学网、选课网、IAAA 与 ClassIn 注入与工作台统一的现代界面" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4" />
+
+                        <CheckBox x:Name="WebDarkSyncCheck" Style="{StaticResource ToggleSwitchCheckBoxStyle}">
+                            <StackPanel>
+                                <TextBlock Text="全部网页跟随客户端明暗主题实时切换" FontWeight="Medium" />
+                                <TextBlock Text="零闪烁同步所有已打开模块与内置站点的深浅外观" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4" />
+
+                        <CheckBox x:Name="BypassProxyCheck" Style="{StaticResource ToggleSwitchCheckBoxStyle}">
+                            <StackPanel>
+                                <TextBlock Text="校园直连模式（绕过系统代理）" FontWeight="Medium" />
+                                <TextBlock Text="避免代理导致选课网/云学堂超时，更改后重启客户端生效" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,4" />
+
+                        <CheckBox x:Name="TrayCheck" Style="{StaticResource ToggleSwitchCheckBoxStyle}">
+                            <StackPanel>
+                                <TextBlock Text="关闭窗口时最小化到系统托盘" FontWeight="Medium" />
+                                <TextBlock Text="后台保留登录态与页面缓存，双击托盘图标随时唤起" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </CheckBox>
+
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,10,0,14" />
+
+                        <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="118" />
+                                <ColumnDefinition Width="106" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
@@ -110,18 +201,18 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="界面主题" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
-                            <ComboBox x:Name="ThemeCombo" Grid.Row="0" Grid.Column="1" Height="36" Margin="0,0,0,8" Style="{StaticResource ModernComboBoxStyle}">
-                                <ComboBoxItem Style="{StaticResource ModernComboBoxItemStyle}" Content="深色主题（极深曜炭黑）" Tag="dark" />
-                                <ComboBoxItem Style="{StaticResource ModernComboBoxItemStyle}" Content="浅色主题（北大红极简白）" Tag="light" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="界面主题" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
+                            <ComboBox x:Name="ThemeCombo" Grid.Row="0" Grid.Column="1" Height="34" Margin="0,0,0,10" Style="{StaticResource ModernComboBoxStyle}">
+                                <ComboBoxItem Style="{StaticResource ModernComboBoxItemStyle}" Content="深色主题（曜石深空）" Tag="dark" />
+                                <ComboBoxItem Style="{StaticResource ModernComboBoxItemStyle}" Content="浅色主题（晨曦素绢）" Tag="light" />
                             </ComboBox>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="启动默认页" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
-                            <ComboBox x:Name="StartupSiteCombo" Grid.Row="1" Grid.Column="1" Height="36" Margin="0,0,0,8" Style="{StaticResource ModernComboBoxStyle}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="启动默认页" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
+                            <ComboBox x:Name="StartupSiteCombo" Grid.Row="1" Grid.Column="1" Height="34" Margin="0,0,0,10" Style="{StaticResource ModernComboBoxStyle}" />
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="瞬切缓存页数" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
-                            <ComboBox x:Name="CacheLimitCombo" Grid.Row="2" Grid.Column="1" Height="36" Margin="0,0,0,8" Style="{StaticResource ModernComboBoxStyle}">
-                                <ComboBoxItem Content="1 页（切换时立刻关闭上一页，最省内存）" Tag="1" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="瞬切缓存页数" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
+                            <ComboBox x:Name="CacheLimitCombo" Grid.Row="2" Grid.Column="1" Height="34" Margin="0,0,0,10" Style="{StaticResource ModernComboBoxStyle}">
+                                <ComboBoxItem Content="1 页（切换时立刻释放上一页，最省内存）" Tag="1" />
                                 <ComboBoxItem Content="2 页（保留最近 2 个模块瞬切）" Tag="2" />
                                 <ComboBoxItem Content="3 页（推荐：高频模块 0ms 瞬切 + 低内存）" Tag="3" />
                                 <ComboBoxItem Content="4 页（保留最近 4 个模块）" Tag="4" />
@@ -136,7 +227,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <Button Grid.Column="0"
-                                        Content="上传自定义图片..."
+                                        Content="选择自定义图片..."
                                         Style="{StaticResource ModernButtonStyle}"
                                         Click="UploadHomeImageButton_Click" />
                                 <Button x:Name="ResetHomeImageButton"
@@ -149,7 +240,7 @@
                                            Grid.Column="2"
                                            VerticalAlignment="Center"
                                            Margin="10,0,0,0"
-                                           FontSize="14"
+                                           FontSize="12.5"
                                            Foreground="{DynamicResource TextMutedBrush}"
                                            TextTrimming="CharacterEllipsis" />
                             </Grid>
@@ -157,18 +248,24 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Card 3: Session & Cache -->
-                <Border Style="{StaticResource SettingsCardStyle}">
+                <!-- Section 3: Session & Cache -->
+                <TextBlock Text="会话与内存缓存"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           Margin="4,0,0,7" />
+
+                <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,8">
                     <StackPanel>
                         <TextBlock Text="本地持久化会话与缓存"
-                                   FontSize="17.5"
+                                   FontSize="14.5"
                                    FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Text="登录态 Cookie 保存在本机 WebView2 独立目录，重启自动保持。"
-                                   FontSize="14.5"
+                                   FontSize="12.5"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextSecondaryBrush}"
-                                   Margin="0,3,0,10" />
+                                   Margin="0,3,0,12" />
                         <StackPanel Orientation="Horizontal">
                             <Button Content="释放后台缓存页面"
                                     Style="{StaticResource ModernButtonStyle}"
@@ -184,9 +281,14 @@
         </ScrollViewer>
 
         <!-- Footer Action Bar -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="取消" Style="{StaticResource ModernButtonStyle}" MinWidth="90" IsCancel="True" Click="CancelButton_Click" />
-            <Button Content="保存设置" Style="{StaticResource AccentButtonStyle}" MinWidth="112" Margin="8,0,0,0" Click="SaveButton_Click" />
-        </StackPanel>
+        <Border Grid.Row="2"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="18,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Style="{StaticResource ModernButtonStyle}" MinWidth="84" IsCancel="True" Click="CancelButton_Click" />
+                <Button Content="保存设置" Style="{StaticResource AccentButtonStyle}" MinWidth="104" Margin="8,0,0,0" Click="SaveButton_Click" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

@@ -17,6 +17,26 @@ namespace PKUDesktop.Views;
 
 public partial class MainWindow : Window
 {
+    private const string MaximizeGeometry = "M1.5 1.5 H10.5 V10.5 H1.5 Z";
+    private const string RestoreGeometry = "M3.5 1.5 H10.5 V8.5 M1.5 3.5 H8.5 V10.5 H1.5 Z";
+    private const string SunIconGeometry = "M10 6 A4 4 0 1 0 10 14 A4 4 0 1 0 10 6 Z M10 2 V3.5 M10 16.5 V18 M2 10 H3.5 M16.5 10 H18 M4.3 4.3 L5.4 5.4 M14.6 14.6 L15.7 15.7 M15.7 4.3 L14.6 5.4 M5.4 14.6 L4.3 15.7";
+    private const string MoonIconGeometry = "M15.8 11.8 A6.2 6.2 0 1 1 8.2 4.2 A5.1 5.1 0 0 0 15.8 11.8 Z";
+
+    private static readonly Dictionary<string, string> BuiltInSiteIconGeometries = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["home"] = "M3 9.5 L10 3.5 L17 9.5 V16.2 C17 16.64 16.64 17 16.2 17 H12.2 V12.5 H7.8 V17 H3.8 C3.36 17 3 16.64 3 16.2 Z",
+        ["portal"] = "M3 8.5 L10 3.5 L17 8.5 M4.5 8.5 V15.5 M8.2 8.5 V15.5 M11.8 8.5 V15.5 M15.5 8.5 V15.5 M3 16.5 H17",
+        ["course"] = "M3.5 5 C3.5 4.17 4.17 3.5 5 3.5 H9.5 C10.33 3.5 11 4.17 11 5 V16.5 C10.2 15.8 9.2 15.5 8 15.5 H3.5 Z M16.5 5 C16.5 4.17 15.83 3.5 15 3.5 H11 C10.45 3.5 10 3.95 10 4.5 V16.5 C10.8 15.8 11.8 15.5 13 15.5 H16.5 Z",
+        ["yxt"] = "M2.5 8 L10 4 L17.5 8 L10 12 Z M5.5 9.6 V14 C5.5 15.2 7.5 16.3 10 16.3 C12.5 16.3 14.5 15.2 14.5 14 V9.6 M17.5 8 V13.2",
+        ["practice"] = "M10 2.5 A7.5 7.5 0 1 0 10 17.5 A7.5 7.5 0 1 0 10 2.5 Z M13.2 6.8 L11.4 11.4 L6.8 13.2 L8.6 8.6 Z",
+        ["disk"] = "M5.5 15.5 H14.5 A3.5 3.5 0 0 0 15.1 8.6 A5 5 0 0 0 5.4 7.4 A3.8 3.8 0 0 0 5.5 15.5 Z",
+        ["mail"] = "M3 5.5 C3 4.67 3.67 4 4.5 4 H15.5 C16.33 4 17 4.67 17 5.5 V14.5 C17 15.33 16.33 16 15.5 16 H4.5 C3.67 16 3 15.33 3 14.5 Z M3.5 5.2 L10 10.5 L16.5 5.2",
+        ["its"] = "M10 2.5 A7.5 7.5 0 1 0 10 17.5 A7.5 7.5 0 1 0 10 2.5 Z M2.7 10 H17.3 M10 2.5 C12.3 4.7 13.5 7.2 13.5 10 C13.5 12.8 12.3 15.3 10 17.5 C7.7 15.3 6.5 12.8 6.5 10 C6.5 7.2 7.7 4.7 10 2.5 Z",
+        ["elective"] = "M4 5 H16 C16.83 5 17.5 5.67 17.5 6.5 V15.5 C17.5 16.33 16.83 17 16 17 H4 C3.17 17 2.5 16.33 2.5 15.5 V6.5 C2.5 5.67 3.17 5 4 5 Z M6.5 3 V6.5 M13.5 3 V6.5 M2.5 9 H17.5 M6.5 12.5 H8.5 M11.5 12.5 H13.5",
+        ["library"] = "M4 4 H7.5 V16 H4 Z M7.5 4 H11 V16 H7.5 Z M11.6 4.4 L15 3.6 L17.6 15.4 L14.2 16.2 Z",
+        ["treehole"] = "M4 5.2 C4 4.26 4.76 3.5 5.7 3.5 H14.3 C15.24 3.5 16 4.26 16 5.2 V11.8 C16 12.74 15.24 13.5 14.3 13.5 H8.5 L5 16.5 V13.5 H5.7 C4.76 13.5 4 12.74 4 11.8 Z M7.5 8.5 H12.5",
+    };
+
     private readonly AppConfig _config;
     private readonly CredentialStore _credStore;
     private readonly string _persistedTheme;
@@ -43,8 +63,8 @@ public partial class MainWindow : Window
     private sealed record NavItemVisual(
         System.Windows.Controls.Button Button,
         Border IndicatorBar,
-        Border IconBadge,
-        TextBlock IconText,
+        UIElement IconElement,
+        System.Windows.Shapes.Path? VectorIcon,
         TextBlock TitleText,
         Ellipse CacheDot);
 
@@ -70,14 +90,27 @@ public partial class MainWindow : Window
         _statusResetTimer.Tick += (_, _) =>
         {
             _statusResetTimer.Stop();
+            StatusToastPill.Visibility = Visibility.Collapsed;
             StatusText.Text = "就绪";
         };
 
         SourceInitialized += (_, _) => ApplyNativeTitleBarTheme();
-        StateChanged += (_, _) => ActivePage?.ReapplyCornerShaping(force: true);
+        StateChanged += (_, _) =>
+        {
+            SyncWindowChromeState();
+            ActivePage?.ReapplyCornerShaping(force: true);
+        };
         DpiChanged += (_, _) => ActivePage?.ReapplyCornerShaping(force: true);
         SizeChanged += MainWindow_SizeChanged;
         Loaded += MainWindow_Loaded;
+    }
+
+    private void SyncWindowChromeState()
+    {
+        var maximized = WindowState == WindowState.Maximized;
+        RootChromeGrid.Margin = maximized ? new Thickness(7) : new Thickness(0);
+        MaximizeIconPath.Data = Geometry.Parse(maximized ? RestoreGeometry : MaximizeGeometry);
+        MaximizeButton.ToolTip = maximized ? "向下还原" : "最大化";
     }
 
     private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -105,6 +138,7 @@ public partial class MainWindow : Window
     {
         try
         {
+            SyncWindowChromeState();
             SetupTrayIcon();
             RebuildSidebar();
             _isCompactLayout = ActualWidth > 0 && ActualWidth < 1140;
@@ -299,53 +333,74 @@ public partial class MainWindow : Window
         var indicator = new Border
         {
             Width = 3,
-            Height = 22,
-            CornerRadius = new CornerRadius(2),
+            Height = 16,
+            CornerRadius = new CornerRadius(1.5),
             HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 0),
             Visibility = Visibility.Hidden,
         };
         indicator.SetResourceReference(Border.BackgroundProperty, "NavActiveIndicatorBrush");
 
-        var iconText = new TextBlock
+        UIElement iconElement;
+        System.Windows.Shapes.Path? vectorIcon = null;
+        if (BuiltInSiteIconGeometries.TryGetValue(site.Id, out var geomData))
         {
-            Text = site.Icon,
-            FontSize = 17.5,
-            TextAlignment = TextAlignment.Center,
-            HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        var iconBadge = new Border
+            vectorIcon = new System.Windows.Shapes.Path
+            {
+                Width = 15,
+                Height = 15,
+                Stretch = Stretch.Uniform,
+                Data = Geometry.Parse(geomData),
+                StrokeThickness = 1.55,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round,
+                StrokeLineJoin = PenLineJoin.Round,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            vectorIcon.SetResourceReference(Shape.StrokeProperty, "TextSecondaryBrush");
+            iconElement = new Grid
+            {
+                Width = 22,
+                Height = 22,
+                Margin = new Thickness(8, 0, 0, 0),
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Center,
+                Children = { vectorIcon },
+            };
+        }
+        else
         {
-            Width = 30,
-            Height = 30,
-            CornerRadius = new CornerRadius(9),
-            BorderThickness = new Thickness(1),
-            Margin = new Thickness(8, 0, 0, 0),
-            HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Center,
-            Child = iconText,
-        };
-        iconBadge.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBrush");
-        iconBadge.SetResourceReference(Border.BorderBrushProperty, "BorderSubtleBrush");
+            iconElement = new TextBlock
+            {
+                Text = site.Icon,
+                Width = 22,
+                FontSize = 14.5,
+                TextAlignment = TextAlignment.Center,
+                Margin = new Thickness(8, 0, 0, 0),
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+        }
 
         var titleText = new TextBlock
         {
             Text = site.Name,
-            FontSize = 16,
-            Margin = new Thickness(10, 0, 4, 0),
+            FontSize = 13.5,
+            Margin = new Thickness(9, 0, 4, 0),
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
 
         var cacheDot = new Ellipse
         {
-            Width = 6,
-            Height = 6,
+            Width = 5.5,
+            Height = 5.5,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(4, 0, 2, 0),
+            Margin = new Thickness(4, 0, 4, 0),
             Visibility = Visibility.Collapsed,
-            ToolTip = "已缓存于内存，点击瞬切",
+            ToolTip = "已保活于内存，点击 0ms 瞬切",
         };
         cacheDot.SetResourceReference(Shape.FillProperty, "CacheDotBrush");
 
@@ -354,11 +409,11 @@ public partial class MainWindow : Window
         rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-        Grid.SetColumn(iconBadge, 0);
+        Grid.SetColumn(iconElement, 0);
         Grid.SetColumn(titleText, 1);
         Grid.SetColumn(cacheDot, 2);
 
-        rowGrid.Children.Add(iconBadge);
+        rowGrid.Children.Add(iconElement);
         rowGrid.Children.Add(titleText);
         rowGrid.Children.Add(cacheDot);
 
@@ -382,11 +437,13 @@ public partial class MainWindow : Window
         {
             Content = grid,
             ToolTip = tip,
-            Margin = new Thickness(0, 2, 0, 2),
-            Padding = new Thickness(10, 8, 10, 8),
+            Height = 36,
+            Margin = new Thickness(0, 1.5, 0, 1.5),
+            Padding = new Thickness(6, 0, 6, 0),
             HorizontalContentAlignment = System.Windows.HorizontalAlignment.Stretch,
             Cursor = System.Windows.Input.Cursors.Hand,
-            BorderThickness = new Thickness(0),
+            BorderThickness = new Thickness(1),
+            BorderBrush = System.Windows.Media.Brushes.Transparent,
             Background = System.Windows.Media.Brushes.Transparent,
         };
 
@@ -430,14 +487,16 @@ public partial class MainWindow : Window
             catch (Exception ex) { ShowStatus($"打开站点失败：{ex.Message}", 6000); }
         };
 
-        return new NavItemVisual(btn, indicator, iconBadge, iconText, titleText, cacheDot);
+        return new NavItemVisual(btn, indicator, iconElement, vectorIcon, titleText, cacheDot);
     }
 
     private static ControlTemplate BuildSidebarNavButtonTemplate()
     {
         var template = new ControlTemplate(typeof(System.Windows.Controls.Button));
         var borderFactory = new FrameworkElementFactory(typeof(Border), "Bd");
-        borderFactory.SetValue(Border.CornerRadiusProperty, new CornerRadius(9));
+        borderFactory.SetValue(Border.CornerRadiusProperty, new CornerRadius(8));
+        borderFactory.SetValue(Border.BorderThicknessProperty, new Thickness(1));
+        borderFactory.SetValue(Border.BorderBrushProperty, System.Windows.Media.Brushes.Transparent);
         borderFactory.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
         borderFactory.SetBinding(Border.PaddingProperty, new System.Windows.Data.Binding("Padding") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
 
@@ -448,12 +507,14 @@ public partial class MainWindow : Window
         template.VisualTree = borderFactory;
 
         var hoverTrigger = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
-        var hoverBorder = new Setter(Border.BackgroundProperty, new DynamicResourceExtension("NavHoverBgBrush")) { TargetName = "Bd" };
-        hoverTrigger.Setters.Add(hoverBorder);
+        hoverTrigger.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("NavHoverBgBrush")) { TargetName = "Bd" });
+        hoverTrigger.Setters.Add(new Setter(System.Windows.Controls.Control.ForegroundProperty, new DynamicResourceExtension("TextPrimaryBrush")));
 
         var activeMulti = new MultiTrigger();
         activeMulti.Conditions.Add(new Condition(FrameworkElement.TagProperty, "Active"));
         activeMulti.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("NavActiveBgBrush")) { TargetName = "Bd" });
+        activeMulti.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension("NavActiveBorderBrush")) { TargetName = "Bd" });
+        activeMulti.Setters.Add(new Setter(System.Windows.Controls.Control.ForegroundProperty, new DynamicResourceExtension("NavActiveTextBrush")));
 
         template.Triggers.Add(hoverTrigger);
         template.Triggers.Add(activeMulti);
@@ -474,7 +535,7 @@ public partial class MainWindow : Window
         template.VisualTree = borderFactory;
 
         var hoverTrigger = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
-        hoverTrigger.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("NavHoverBgBrush")) { TargetName = "CloseBd" });
+        hoverTrigger.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("SurfaceHoverBrush")) { TargetName = "CloseBd" });
         hoverTrigger.Setters.Add(new Setter(System.Windows.Controls.Control.ForegroundProperty, new DynamicResourceExtension("TextPrimaryBrush")));
         template.Triggers.Add(hoverTrigger);
         return template;
@@ -504,7 +565,6 @@ public partial class MainWindow : Window
         var existing = _lru.TryGet(site.Id);
         if (existing is not null)
         {
-            // Instant 0ms switch from LRU cache
             _lru.TouchOrAdd(existing, _config.MaxCachedModules);
             ShowSession(existing);
             SyncSidebarVisualStates();
@@ -517,7 +577,6 @@ public partial class MainWindow : Window
         session.Pages.Add(host);
         session.ActiveIndex = 0;
 
-        // Detach evicted modules from WPF visual tree BEFORE disposing their WebView2 HWND
         _lru.TouchOrAdd(session, _config.MaxCachedModules, evicted => RemoveModuleVisuals(evicted.ModuleId));
 
         WebContentHost.Children.Add(host);
@@ -546,14 +605,29 @@ public partial class MainWindow : Window
 
         LoadingBar.Visibility = Visibility.Collapsed;
         SubTabBarBorder.Visibility = Visibility.Collapsed;
+        ExitAddressEditMode();
         AddressBox.Text = AppConfig.NativeHomeUrl;
-        _statusResetTimer.Stop();
-        StatusText.Text = string.IsNullOrWhiteSpace(_config.CustomHomeImagePath)
-            ? "主页 · 未名湖与博雅塔（右键或拖入图片可自定义背景）"
-            : "主页 · 自定义背景（右键或拖入图片可更换）";
         SyncSidebarVisualStates();
         SyncNavControls();
         UpdateCacheBadge();
+    }
+
+    private void EnterAddressEditMode()
+    {
+        if (IsHomeActive)
+        {
+            ShowStatus("当前位于本地主页，切换到站点后可按 Ctrl+L 输入网址", 3000);
+            return;
+        }
+        AddressBox.Text = ActivePage?.CurrentUrl ?? string.Empty;
+        AddressCapsule.Visibility = Visibility.Visible;
+        AddressBox.Focus();
+        AddressBox.SelectAll();
+    }
+
+    private void ExitAddressEditMode()
+    {
+        AddressCapsule.Visibility = Visibility.Collapsed;
     }
 
     private void PickAndApplyCustomHomeImage()
@@ -660,7 +734,10 @@ public partial class MainWindow : Window
         {
             if (sender == ActivePage)
             {
-                AddressBox.Text = url;
+                if (AddressCapsule.Visibility != Visibility.Visible)
+                {
+                    AddressBox.Text = url;
+                }
                 SyncNavControls();
             }
         });
@@ -678,6 +755,12 @@ public partial class MainWindow : Window
             if (sender == ActivePage)
             {
                 LoadingBar.Visibility = isLoading ? Visibility.Visible : Visibility.Collapsed;
+                if (!isLoading && StatusText.Text.StartsWith("正在连接 ", StringComparison.Ordinal))
+                {
+                    _statusResetTimer.Stop();
+                    StatusToastPill.Visibility = Visibility.Collapsed;
+                    StatusText.Text = "就绪";
+                }
             }
         });
 
@@ -730,7 +813,6 @@ public partial class MainWindow : Window
         ShowSession(session);
         childHost.EnsureInitStarted();
 
-        // Wait up to 8s for child CoreWebView2 to initialize so args.NewWindow handoff never deadlocks
         var completed = await Task.WhenAny(childHost.ReadyTask, Task.Delay(8000));
         var core = completed == childHost.ReadyTask ? await childHost.ReadyTask : null;
         if (core is null)
@@ -778,9 +860,8 @@ public partial class MainWindow : Window
         }
 
         LoadingBar.Visibility = targetPage?.IsLoading == true ? Visibility.Visible : Visibility.Collapsed;
+        ExitAddressEditMode();
         AddressBox.Text = targetPage?.CurrentUrl ?? string.Empty;
-        _statusResetTimer.Stop();
-        StatusText.Text = targetPage?.IsLoading == true ? $"正在连接 {session.ModuleName}..." : "就绪";
         RebuildSubTabBar();
         SyncNavControls();
         targetPage?.ReapplyCornerShaping(force: true);
@@ -805,26 +886,36 @@ public partial class MainWindow : Window
 
             var pill = new Border
             {
-                CornerRadius = new CornerRadius(9, 9, 0, 0),
-                Padding = new Thickness(12, 6, 8, 6),
+                CornerRadius = new CornerRadius(7),
+                Padding = new Thickness(10, 4, 6, 4),
                 Margin = new Thickness(0, 0, 4, 0),
                 Cursor = System.Windows.Input.Cursors.Hand,
-                BorderThickness = isSelected ? new Thickness(0, 2, 0, 0) : new Thickness(0),
+                BorderThickness = new Thickness(1),
             };
             pill.SetResourceReference(Border.BackgroundProperty, isSelected ? "TabActiveBgBrush" : "TabInactiveBgBrush");
-            if (isSelected)
-            {
-                pill.SetResourceReference(Border.BorderBrushProperty, "NavActiveIndicatorBrush");
-            }
+            pill.SetResourceReference(Border.BorderBrushProperty, isSelected ? "BorderStrongBrush" : "BorderSubtleBrush");
 
             var row = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+            if (isSelected)
+            {
+                var dot = new Ellipse
+                {
+                    Width = 5,
+                    Height = 5,
+                    Margin = new Thickness(0, 0, 6, 0),
+                    VerticalAlignment = VerticalAlignment.Center,
+                };
+                dot.SetResourceReference(Shape.FillProperty, "NavActiveIndicatorBrush");
+                row.Children.Add(dot);
+            }
+
             var label = new TextBlock
             {
                 Text = ShortenTitle(page.CurrentTitle),
-                FontSize = 15,
+                FontSize = 12.5,
                 FontWeight = isSelected ? FontWeights.SemiBold : FontWeights.Normal,
                 VerticalAlignment = VerticalAlignment.Center,
-                MaxWidth = 220,
+                MaxWidth = 210,
                 TextTrimming = TextTrimming.CharacterEllipsis,
             };
             label.SetResourceReference(TextBlock.ForegroundProperty, isSelected ? "TextPrimaryBrush" : "TextSecondaryBrush");
@@ -832,14 +923,14 @@ public partial class MainWindow : Window
             var closeBtn = new System.Windows.Controls.Button
             {
                 Content = "✕",
-                FontSize = 12.5,
-                Width = 22,
-                Height = 22,
-                Margin = new Thickness(8, 0, 0, 0),
+                FontSize = 10.5,
+                Width = 18,
+                Height = 18,
+                Margin = new Thickness(6, 0, 0, 0),
                 Background = System.Windows.Media.Brushes.Transparent,
                 BorderThickness = new Thickness(0),
                 Cursor = System.Windows.Input.Cursors.Hand,
-                ToolTip = "关闭此子标签页",
+                ToolTip = "关闭此子标签页 (Ctrl+W)",
                 Template = BuildSubTabCloseButtonTemplate(),
             };
             closeBtn.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "TextMutedBrush");
@@ -864,11 +955,7 @@ public partial class MainWindow : Window
 
     private void CloseSubTab(ModuleSession session, int index)
     {
-        if (index < 0 || index >= session.Pages.Count)
-        {
-            return;
-        }
-        if (session.Pages.Count <= 1)
+        if (index < 0 || index >= session.Pages.Count || session.Pages.Count <= 1)
         {
             return;
         }
@@ -900,8 +987,12 @@ public partial class MainWindow : Window
             visual.Button.Tag = isActive ? "Active" : null;
             visual.IndicatorBar.Visibility = isActive ? Visibility.Visible : Visibility.Hidden;
             visual.TitleText.FontWeight = isActive ? FontWeights.SemiBold : FontWeights.Normal;
-            visual.IconBadge.SetResourceReference(Border.BackgroundProperty, isActive ? "AccentSoftBrush" : "SurfaceElevatedBrush");
-            visual.IconBadge.SetResourceReference(Border.BorderBrushProperty, isActive ? "AccentBrush" : "BorderSubtleBrush");
+            if (visual.VectorIcon is not null)
+            {
+                visual.VectorIcon.SetResourceReference(
+                    Shape.StrokeProperty,
+                    isActive ? "NavActiveIndicatorBrush" : "TextSecondaryBrush");
+            }
             visual.Button.SetResourceReference(
                 System.Windows.Controls.Control.ForegroundProperty,
                 isActive ? "NavActiveTextBrush" : "TextSecondaryBrush");
@@ -925,71 +1016,74 @@ public partial class MainWindow : Window
 
     private void ApplySidebarCollapsed(bool collapsed)
     {
-        SidebarColumn.Width = new GridLength(collapsed ? 74 : 246);
-        SidebarInnerGrid.Margin = collapsed ? new Thickness(8, 12, 8, 10) : new Thickness(10, 12, 10, 10);
-        BrandHeaderBorder.Padding = collapsed ? new Thickness(6, 9, 6, 9) : new Thickness(10, 9, 10, 9);
-        BrandTextColumn.Width = new GridLength(1, GridUnitType.Star);
-        BrandTextPanel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+        var width = collapsed ? 64 : 232;
+        SidebarColumn.Width = new GridLength(width);
+        TopbarBrandColumn.Width = new GridLength(width);
+        BrandHeaderGrid.Margin = collapsed ? new Thickness(8, 0, 8, 0) : new Thickness(14, 0, 10, 0);
+        SidebarInnerGrid.Margin = collapsed ? new Thickness(8, 2, 8, 10) : new Thickness(10, 2, 10, 10);
+
         BrandBadge.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+        BrandTextPanel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+        WorkspaceSectionLabel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
+
         Grid.SetColumn(CollapseButton, collapsed ? 0 : 2);
         Grid.SetColumnSpan(CollapseButton, collapsed ? 3 : 1);
         CollapseButton.HorizontalAlignment = collapsed
             ? System.Windows.HorizontalAlignment.Center
             : System.Windows.HorizontalAlignment.Right;
-        CollapseButton.Content = collapsed ? "▶" : "◀";
-
-        var controlFontSize = collapsed ? 14.5 : 17;
-        var controlHeight = collapsed ? 28 : 34;
-        foreach (var ctrlBtn in new[] { BackButton, ForwardButton, ReloadButton, AutofillButton })
-        {
-            ctrlBtn.FontSize = controlFontSize;
-            ctrlBtn.Height = controlHeight;
-        }
-
-        // Switch navigation control bar between 1x4 horizontal pill and 2x2 compact grid
-        if (collapsed)
-        {
-            NavControlGrid.ColumnDefinitions[2].Width = new GridLength(0);
-            NavControlGrid.ColumnDefinitions[3].Width = new GridLength(0);
-            Grid.SetRow(BackButton, 0); Grid.SetColumn(BackButton, 0);
-            Grid.SetRow(ForwardButton, 0); Grid.SetColumn(ForwardButton, 1);
-            Grid.SetRow(ReloadButton, 1); Grid.SetColumn(ReloadButton, 0);
-            Grid.SetRow(AutofillButton, 1); Grid.SetColumn(AutofillButton, 1);
-        }
-        else
-        {
-            NavControlGrid.ColumnDefinitions[2].Width = new GridLength(1, GridUnitType.Star);
-            NavControlGrid.ColumnDefinitions[3].Width = new GridLength(1, GridUnitType.Star);
-            Grid.SetRow(BackButton, 0); Grid.SetColumn(BackButton, 0);
-            Grid.SetRow(ForwardButton, 0); Grid.SetColumn(ForwardButton, 1);
-            Grid.SetRow(ReloadButton, 0); Grid.SetColumn(ReloadButton, 2);
-            Grid.SetRow(AutofillButton, 0); Grid.SetColumn(AutofillButton, 3);
-        }
 
         foreach (var visual in _navVisuals.Values)
         {
             visual.TitleText.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
-            visual.Button.Padding = collapsed ? new Thickness(4, 8, 4, 8) : new Thickness(10, 8, 10, 8);
-            Grid.SetColumnSpan(visual.IconBadge, collapsed ? 3 : 1);
-            visual.IconBadge.Margin = collapsed ? new Thickness(0) : new Thickness(8, 0, 0, 0);
-            visual.IconBadge.HorizontalAlignment = collapsed
-                ? System.Windows.HorizontalAlignment.Center
-                : System.Windows.HorizontalAlignment.Left;
+            visual.Button.Padding = collapsed ? new Thickness(0) : new Thickness(6, 0, 6, 0);
+            if (visual.IconElement is FrameworkElement fe)
+            {
+                Grid.SetColumnSpan(fe, collapsed ? 3 : 1);
+                fe.Margin = collapsed ? new Thickness(0) : new Thickness(8, 0, 0, 0);
+                fe.HorizontalAlignment = collapsed
+                    ? System.Windows.HorizontalAlignment.Center
+                    : System.Windows.HorizontalAlignment.Left;
+            }
         }
 
-        ManageSitesButton.Content = collapsed ? "＋" : "＋  管理站点";
+        ManageSitesLabel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
         ManageSitesButton.HorizontalContentAlignment = collapsed
             ? System.Windows.HorizontalAlignment.Center
             : System.Windows.HorizontalAlignment.Left;
+        ManageSitesButton.Padding = collapsed ? new Thickness(0, 7, 0, 7) : new Thickness(9, 7, 9, 7);
 
-        SettingsButton.Content = collapsed ? "⚙" : "⚙  账号与设置";
+        SettingsLabel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
         SettingsButton.HorizontalContentAlignment = collapsed
             ? System.Windows.HorizontalAlignment.Center
             : System.Windows.HorizontalAlignment.Left;
+        SettingsButton.Padding = collapsed ? new Thickness(0, 7, 0, 7) : new Thickness(9, 7, 9, 7);
 
-        ThemeButton.HorizontalContentAlignment = collapsed
-            ? System.Windows.HorizontalAlignment.Center
-            : System.Windows.HorizontalAlignment.Left;
+        // Adjust icon right margins when collapsed
+        if (ManageSitesButton.Content is StackPanel manageSp && manageSp.Children[0] is FrameworkElement manageIcon)
+        {
+            manageIcon.Margin = collapsed ? new Thickness(0) : new Thickness(2, 0, 10, 0);
+        }
+        if (SettingsButton.Content is StackPanel settingsSp && settingsSp.Children[0] is FrameworkElement settingsIcon)
+        {
+            settingsIcon.Margin = collapsed ? new Thickness(0) : new Thickness(2, 0, 10, 0);
+        }
+
+        if (collapsed)
+        {
+            ThemeBtnCol.Width = new GridLength(0);
+            Grid.SetRow(ThemeButton, 1);
+            Grid.SetColumn(ThemeButton, 0);
+            ThemeButton.Margin = new Thickness(0, 4, 0, 0);
+            ThemeButton.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
+        }
+        else
+        {
+            ThemeBtnCol.Width = GridLength.Auto;
+            Grid.SetRow(ThemeButton, 0);
+            Grid.SetColumn(ThemeButton, 1);
+            ThemeButton.Margin = new Thickness(4, 0, 0, 0);
+            ThemeButton.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
+        }
 
         UpdateThemeButtonLabel();
         SyncSidebarVisualStates();
@@ -998,14 +1092,9 @@ public partial class MainWindow : Window
 
     private void UpdateThemeButtonLabel()
     {
-        if (EffectiveSidebarCollapsed)
-        {
-            ThemeButton.Content = _config.Theme == "dark" ? "☀" : "🌙";
-        }
-        else
-        {
-            ThemeButton.Content = _config.Theme == "dark" ? "☀  浅色模式" : "🌙  深色模式";
-        }
+        var isDark = _config.Theme == "dark";
+        ThemeIconPath.Data = Geometry.Parse(isDark ? SunIconGeometry : MoonIconGeometry);
+        ThemeButton.ToolTip = isDark ? "切换到浅色模式（晨曦素绢）" : "切换到深色模式（曜石深空）";
     }
 
     private void UpdateCredentialBadge()
@@ -1013,25 +1102,41 @@ public partial class MainWindow : Window
         if (_credStore.HasCredentials())
         {
             var mode = _config.AutoLoginEnabled
-                ? (_config.AutoSubmitEnabled ? "自动填表并登录" : "自动填表")
-                : "手动一键填表";
-            CredentialBadgeText.Text = $"🔒 系统凭据已配置 · {mode}";
+                ? (_config.AutoSubmitEnabled ? "自动登录" : "自动填表")
+                : "手动填表";
+            CredentialBadgeText.Text = mode;
+            CredentialDot.Fill = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#22C55E"));
         }
         else
         {
-            CredentialBadgeText.Text = "🔓 未配置凭据（左下角设置）";
+            CredentialBadgeText.Text = "未设凭据";
+            CredentialDot.Fill = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F59E0B"));
         }
+        UpdateSystemBadgeTooltip();
     }
 
     private void UpdateCacheBadge()
     {
-        var netMode = _config.BypassSystemProxy ? "校园直连" : "系统代理";
-        CacheBadgeText.Text = $"{netMode} · 瞬切缓存 {_lru.CachedCount}/{_config.MaxCachedModules}";
+        CacheBadgeText.Text = $"{_lru.CachedCount}/{_config.MaxCachedModules}";
+        UpdateSystemBadgeTooltip();
+    }
+
+    private void UpdateSystemBadgeTooltip()
+    {
+        var netMode = _config.BypassSystemProxy ? "校园直连（绕过系统代理）" : "跟随系统代理";
+        var credSummary = _credStore.HasCredentials() ? "已加密保存 IAAA 凭据" : "未保存 IAAA 凭据（点击前往设置）";
+        SystemBadgeButton.ToolTip = $"网络：{netMode}\n瞬切缓存：{_lru.CachedCount}/{_config.MaxCachedModules} 个保活模块\n凭据：{credSummary}";
     }
 
     private void ShowStatus(string message, int durationMs = 4000)
     {
+        if (string.IsNullOrWhiteSpace(message) || message == "就绪")
+        {
+            StatusToastPill.Visibility = Visibility.Collapsed;
+            return;
+        }
         StatusText.Text = message;
+        StatusToastPill.Visibility = Visibility.Visible;
         _statusResetTimer.Stop();
         _statusResetTimer.Interval = TimeSpan.FromMilliseconds(Math.Max(1500, durationMs));
         _statusResetTimer.Start();
@@ -1050,6 +1155,15 @@ public partial class MainWindow : Window
         await Task.WhenAll(tasks);
         ActivePage?.ReapplyCornerShaping(force: true);
     }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void MaximizeButton_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+    }
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
     private void CollapseButton_Click(object sender, RoutedEventArgs e)
     {
@@ -1258,23 +1372,25 @@ public partial class MainWindow : Window
             {
                 ActivePage?.Navigate(url);
             }
-            QuickAddressBar.Visibility = Visibility.Collapsed;
-            ActivePage?.ReapplyCornerShaping(force: true);
+            ExitAddressEditMode();
             e.Handled = true;
         }
         else if (e.Key == Key.Escape)
         {
-            QuickAddressBar.Visibility = Visibility.Collapsed;
-            ActivePage?.ReapplyCornerShaping(force: true);
+            ExitAddressEditMode();
             e.Handled = true;
         }
     }
 
-    private void HideAddressBarButton_Click(object sender, RoutedEventArgs e)
+    private void AddressBox_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
     {
-        QuickAddressBar.Visibility = Visibility.Collapsed;
-        ActivePage?.ReapplyCornerShaping(force: true);
+        if (AddressCapsule.Visibility == Visibility.Visible)
+        {
+            ExitAddressEditMode();
+        }
     }
+
+    private void HideAddressBarButton_Click(object sender, RoutedEventArgs e) => ExitAddressEditMode();
 
     private void OpenExternalButton_Click(object sender, RoutedEventArgs e)
     {
@@ -1309,26 +1425,21 @@ public partial class MainWindow : Window
 
         if (ctrl && e.Key == Key.L)
         {
-            if (QuickAddressBar.Visibility == Visibility.Visible)
+            if (AddressCapsule.Visibility == Visibility.Visible)
             {
-                QuickAddressBar.Visibility = Visibility.Collapsed;
+                ExitAddressEditMode();
             }
             else
             {
-                AddressBox.Text = ActivePage?.CurrentUrl ?? string.Empty;
-                QuickAddressBar.Visibility = Visibility.Visible;
-                AddressBox.Focus();
-                AddressBox.SelectAll();
+                EnterAddressEditMode();
             }
-            ActivePage?.ReapplyCornerShaping(force: true);
             e.Handled = true;
             return;
         }
 
-        if (e.Key == Key.Escape && QuickAddressBar.Visibility == Visibility.Visible)
+        if (e.Key == Key.Escape && AddressCapsule.Visibility == Visibility.Visible)
         {
-            QuickAddressBar.Visibility = Visibility.Collapsed;
-            ActivePage?.ReapplyCornerShaping(force: true);
+            ExitAddressEditMode();
             e.Handled = true;
             return;
         }

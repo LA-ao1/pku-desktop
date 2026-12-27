@@ -6,14 +6,17 @@ using System.Windows.Media;
 namespace PKUDesktop.Services;
 
 /// <summary>
-/// Win11 / Win10 native title bar dark/light theming via Desktop Window Manager,
+/// Win11 / Win10 native DWM window chrome integration (rounded corners, subtle border, immersive dark mode),
 /// plus rounded-corner shaping for HWND-hosted content (WebView2) that WPF clipping cannot reach.
 /// </summary>
 public static class NativeWindowHelper
 {
     private const int DwmwaUseImmersiveDarkMode = 20;
     private const int DwmwaUseImmersiveDarkModeBefore20H1 = 19;
+    private const int DwmwaWindowCornerPreference = 33;
+    private const int DwmwaBorderColor = 34;
     private const int DwmwaCaptionColor = 35;
+    private const int DwmwcpRound = 2;
 
     [DllImport("dwmapi.dll", PreserveSig = true)]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
@@ -32,10 +35,19 @@ public static class NativeWindowHelper
             DwmSetWindowAttribute(handle, DwmwaUseImmersiveDarkModeBefore20H1, ref darkFlag, sizeof(int));
         }
 
-        // Match exact caption bar background color on Windows 11 (COLORREF = 0x00BBGGRR)
-        // Dark: #111316 -> 0x00161311, Light: #FFFFFF -> 0x00FFFFFF
-        var captionColor = isDark ? 0x00161311 : 0x00FFFFFF;
+        // Request native Windows 11 rounded corners for custom WindowChrome windows
+        var cornerPref = DwmwcpRound;
+        DwmSetWindowAttribute(handle, DwmwaWindowCornerPreference, ref cornerPref, sizeof(int));
+
+        // Match exact frame background color (COLORREF = 0x00BBGGRR)
+        // Dark: #0B0C10 -> 0x00100C0B, Light: #F3F4F7 -> 0x00F7F4F3
+        var captionColor = isDark ? 0x00100C0B : 0x00F7F4F3;
         DwmSetWindowAttribute(handle, DwmwaCaptionColor, ref captionColor, sizeof(int));
+
+        // Subtle outer border matching the Obsidian / Alabaster palette
+        // Dark: #242936 -> 0x00362924, Light: #CDD4E0 -> 0x00E0D4CD
+        var borderColor = isDark ? 0x00362924 : 0x00E0D4CD;
+        DwmSetWindowAttribute(handle, DwmwaBorderColor, ref borderColor, sizeof(int));
     }
 
     [StructLayout(LayoutKind.Sequential)]

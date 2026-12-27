@@ -195,8 +195,8 @@ public static class ScriptEngine
     }
 
     const bg = isPkuArtNativeHost && currentPkuArtEnabled
-      ? (dark ? "#020409" : "#f6f8fa")
-      : "#121212";
+      ? (dark ? "#0F1117" : "#F7F8FB")
+      : "#0F1117";
 
     if (!document.getElementById(ANTI_FLASH_ID)) {
       const style = document.createElement("style");
@@ -226,14 +226,28 @@ public static class ScriptEngine
   // 2. Per-site lightweight visual polish CSS
   const buildPolishCss = () => {
     const dark = effectiveDark();
-    const thumb = dark ? "rgba(180, 188, 204, 0.24)" : "rgba(100, 110, 128, 0.28)";
-    const thumbHover = dark ? "rgba(210, 218, 232, 0.42)" : "rgba(139, 0, 18, 0.48)";
+    const usesNativeDark = isTreeholeHost || (isPkuArtNativeHost && currentPkuArtEnabled) || host === "www.lib.pku.edu.cn" || host.endsWith(".lib.pku.edu.cn");
+    const thumb = dark ? "rgba(148, 159, 178, 0.28)" : "rgba(100, 112, 133, 0.30)";
+    const thumbHover = dark ? "rgba(225, 29, 72, 0.55)" : "rgba(166, 16, 40, 0.50)";
 
+    // IMPORTANT: Never emit `color-scheme: dark` on CDP AutoDarkMode sites (e.g. portal.pku.edu.cn),
+    // because Chromium's Emulation.setAutoDarkModeOverride opts out when a page declares dark color-scheme.
     let css = `
-      ::-webkit-scrollbar { width: 7px; height: 7px; }
-      ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: ${thumb}; border-radius: 999px; }
-      ::-webkit-scrollbar-thumb:hover { background: ${thumbHover}; }
+      :root {
+        --pku-sb-thumb: ${thumb};
+        --pku-sb-track: transparent;
+        ${usesNativeDark ? `color-scheme: ${dark ? "dark" : "light"};` : ""}
+        accent-color: ${dark ? "#E11D48" : "#A61028"};
+        scrollbar-width: thin;
+        scrollbar-color: var(--pku-sb-thumb) var(--pku-sb-track);
+      }
+      @supports not (scrollbar-color: auto) {
+        :root { scrollbar-width: auto; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: var(--pku-sb-track); }
+        ::-webkit-scrollbar-thumb { background: var(--pku-sb-thumb); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: ${thumbHover}; }
+      }
       body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     `;
 
@@ -274,12 +288,12 @@ public static class ScriptEngine
         `;
       }
     } else if (host === "course.pku.edu.cn") {
-      const modalBg = dark ? "#161B22" : "#FFFFFF";
-      const menuBg = dark ? "#1B2029" : "#FFFFFF";
-      const inputBg = dark ? "#12161E" : "#FFFFFF";
-      const modalText = dark ? "#E6EDF3" : "#1F2329";
-      const modalBorder = dark ? "#30363D" : "#D0D7DE";
-      const linkColor = dark ? "#58A6FF" : "#0969DA";
+      const modalBg = dark ? "#151822" : "#FFFFFF";
+      const menuBg = dark ? "#171A24" : "#FFFFFF";
+      const inputBg = dark ? "#0D0F14" : "#FFFFFF";
+      const modalText = dark ? "#F0F2F7" : "#131722";
+      const modalBorder = dark ? "rgba(255, 255, 255, 0.1)" : "#DCE1EB";
+      const linkColor = dark ? "#FB7185" : "#A61028";
       css += `
         div.lb-wrapper {
           background-color: ${modalBg} !important;
@@ -297,12 +311,12 @@ public static class ScriptEngine
         div.lb-wrapper a { color: ${linkColor} !important; text-decoration: underline !important; }
         div.lb-wrapper #agree_button, div.lb-wrapper button, div.lb-wrapper input[type="submit"],
         div.lb-wrapper input[type="button"], div.lb-wrapper .button-1 {
-          background: #A81326 !important; color: #FFFFFF !important; border: none !important;
+          background: #C41E3A !important; color: #FFFFFF !important; border: none !important;
           border-radius: 8px !important; padding: 8px 22px !important; font-size: 14px !important;
           font-weight: 600 !important; cursor: pointer !important;
         }
-        div.lb-wrapper #agree_button:hover, div.lb-wrapper button:hover, div.lb-wrapper .button-1:hover { background: #C21C32 !important; }
-        .cmdiv, .contextMenuContainer, .menuContainer, .popupMenu, .ui-tooltip, .qtip { border-radius: 12px !important; background-color: ${menuBg} !important; color: ${modalText} !important; border: 1px solid ${modalBorder} !important; box-shadow: 0 10px 28px rgba(0,0,0,.4) !important; }
+        div.lb-wrapper #agree_button:hover, div.lb-wrapper button:hover, div.lb-wrapper .button-1:hover { background: #DC2645 !important; }
+        .cmdiv, .contextMenuContainer, .menuContainer, .popupMenu, .ui-tooltip, .qtip { border-radius: 12px !important; background-color: ${menuBg} !important; color: ${modalText} !important; border: 1px solid ${modalBorder} !important; box-shadow: 0 12px 32px rgba(0,0,0,.42) !important; }
         .cmdiv a, .cmdiv li, .contextMenuContainer a, .contextMenuContainer li, .contextMenuContainer span, .contextMenuContainer div { color: ${modalText} !important; }
         select, textarea, input[type="text"], input[type="password"], input[type="search"], .cm-input { border-radius: 8px !important; background-color: ${inputBg} !important; color: ${modalText} !important; border-color: ${modalBorder} !important; }
         option { background-color: ${menuBg} !important; color: ${modalText} !important; }
@@ -492,14 +506,18 @@ public static class ScriptEngine
         body:has(.ibox-content) .ibox-content .card-body { padding: 14px 18px !important; }
         body:has(.ibox-content) .ibox-content .table td, body:has(.ibox-content) .ibox-content .table th { padding: 10px 14px !important; }
         body:has(.ibox-content) .footer { position: static !important; clear: both !important; margin-top: 28px !important; padding: 16px 0 !important; }
+        .container:has(table, .table, .ibox-content), .container-sm:has(table, .table, .ibox-content), .container-md:has(table, .table, .ibox-content), .container-lg:has(table, .table, .ibox-content), .container-xl:has(table, .table, .ibox-content) { width: 100% !important; max-width: min(1480px, 100%) !important; padding-left: 28px !important; padding-right: 28px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+        .row:not(:has(input)) > [class*="col-"]:has(table, .table) { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; }
+        div:has(> table.table), .table-responsive { width: 100% !important; max-width: 100% !important; }
+        table.table, .table-responsive > table, .ibox-content table { width: 100% !important; max-width: 100% !important; }
         img, .carousel-inner img, .navbar-brand img, .footer-logo img { filter: none !important; }
         @media (prefers-reduced-motion: reduce) { .btn-pku, .btn, .footer-link a { transition: none !important; } }
       `;
       if (dark) {
         css += `
           .navbar a:not(.btn-pku), .navbar-nav .nav-link { color: #E6EDF3 !important; }
-          .card, .card-header, .card-footer, .panel, .table, .list-group-item { background-color: #161B22 !important; color: #E6EDF3 !important; border-color: #2A313D !important; }
-          .table tr:hover td { background-color: #1F2631 !important; }
+          .card, .card-header, .card-footer, .panel, .table, .list-group-item { background-color: #151822 !important; color: #ECEFF4 !important; border-color: rgba(255,255,255,.08) !important; }
+          .table tr:hover td { background-color: #1D2230 !important; }
         `;
       }
     } else if (host === "treehole.pku.edu.cn") {
