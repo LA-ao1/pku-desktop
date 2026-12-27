@@ -69,65 +69,65 @@
     const desktopWorkbenchGlobalStyles = `
 :root, :root.pku-art-light, html.pku-art-light {
   color-scheme: light;
-  accent-color: #A61028;
-  --c-pku: #9B1126;
-  --c-accent: #A61028;
-  --c-background: #F7F8FB;
-  --c-sidebar: #F2F4F8;
-  --c-navbar: rgba(255, 255, 255, 0.86);
+  accent-color: #8F001A;
+  --c-pku: #8F001A;
+  --c-accent: #8F001A;
+  --c-background: #FFFFFF;
+  --c-sidebar: #FAFAFA;
+  --c-navbar: #FFFFFF;
   --c-card: #FFFFFF;
   --c-input-bg: #FFFFFF;
   --c-focus: #FFFFFF;
-  --c-border: rgba(15, 23, 42, 0.085);
-  --c-title: #131722;
-  --c-text: #3A4254;
-  --c-subtitle: #647085;
-  --c-hover: rgba(15, 23, 42, 0.045);
-  --c-card-hover: rgba(166, 16, 40, 0.06);
-  --c-button: #F1F3F7;
-  --c-button-hover: #FBECEF;
-  --c-primary: #2563EB;
-  --c-primary-light: #EFF6FF;
-  --c-secondary: #647085;
-  --c-link: #A61028;
-  --c-label: #F1F3F7;
-  --c-tip: #EEF1F6;
-  --c-title-icon: #131722;
-  --c-scrollbar: #BCC3D2;
-  --c-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
-  --red-5: #A61028;
-  --blue-5: #A61028;
+  --c-border: #E5E5E5;
+  --c-title: #141414;
+  --c-text: #3B3B3B;
+  --c-subtitle: #737373;
+  --c-hover: #F5F5F5;
+  --c-card-hover: #F5F5F5;
+  --c-button: #F5F5F5;
+  --c-button-hover: #EBEBEB;
+  --c-primary: #8F001A;
+  --c-primary-light: #F7EBED;
+  --c-secondary: #737373;
+  --c-link: #8F001A;
+  --c-label: #F5F5F5;
+  --c-tip: #F5F5F5;
+  --c-title-icon: #141414;
+  --c-scrollbar: #CCCCCC;
+  --c-box-shadow: none;
+  --red-5: #8F001A;
+  --blue-5: #8F001A;
 }
 :root.pku-art-dark, html.pku-art-dark {
   color-scheme: dark;
-  accent-color: #E11D48;
-  --c-pku: #C41E3A;
-  --c-accent: #E11D48;
-  --c-background: #0F1117;
-  --c-sidebar: #11141C;
-  --c-navbar: rgba(15, 17, 23, 0.84);
-  --c-card: #151822;
-  --c-input-bg: #0D0F14;
-  --c-focus: #12151E;
-  --c-border: rgba(255, 255, 255, 0.08);
-  --c-title: #F2F4F8;
-  --c-text: #C5CDD9;
-  --c-subtitle: #8F99AC;
-  --c-hover: rgba(255, 255, 255, 0.055);
-  --c-card-hover: rgba(225, 29, 72, 0.11);
-  --c-button: #1B1F2B;
-  --c-button-hover: rgba(225, 29, 72, 0.2);
-  --c-primary: #60A5FA;
-  --c-primary-light: rgba(96, 165, 250, 0.14);
-  --c-secondary: #94A3B8;
-  --c-link: #FB7185;
-  --c-label: #1B1F2B;
-  --c-tip: #1B1F2B;
-  --c-title-icon: #F2F4F8;
-  --c-scrollbar: #363D4E;
-  --c-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 24px rgba(0, 0, 0, 0.28);
-  --red-5: #FB7185;
-  --blue-5: #FB7185;
+  accent-color: #B81D33;
+  --c-pku: #A8162B;
+  --c-accent: #B81D33;
+  --c-background: #191919;
+  --c-sidebar: #141414;
+  --c-navbar: #141414;
+  --c-card: #1F1F1F;
+  --c-input-bg: #141414;
+  --c-focus: #191919;
+  --c-border: #2B2B2B;
+  --c-title: #F2F2F2;
+  --c-text: #C7C7C7;
+  --c-subtitle: #8F8F8F;
+  --c-hover: #262626;
+  --c-card-hover: #262626;
+  --c-button: #242424;
+  --c-button-hover: #2E2E2E;
+  --c-primary: #E06C7D;
+  --c-primary-light: #2A1B1E;
+  --c-secondary: #8F8F8F;
+  --c-link: #E06C7D;
+  --c-label: #242424;
+  --c-tip: #242424;
+  --c-title-icon: #F2F2F2;
+  --c-scrollbar: #404040;
+  --c-box-shadow: none;
+  --red-5: #E06C7D;
+  --blue-5: #E06C7D;
 }
 html, body {
   font-family: "Segoe UI Variable Text", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -140,17 +140,18 @@ html, body {
   html, body { scrollbar-width: auto; }
   ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--c-scrollbar); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: var(--c-scrollbar); border-radius: 3px; }
 }
 ::selection {
-  background: rgba(225, 29, 72, 0.22);
+  background: rgba(143, 0, 26, 0.2);
   color: inherit;
 }
 #globalNavPageNavArea {
-  backdrop-filter: blur(14px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   background-color: var(--c-navbar) !important;
   border-bottom: 1px solid var(--c-border) !important;
+  box-shadow: none !important;
 }
 .global-nav-bar-wrap {
   background: transparent !important;
@@ -159,70 +160,76 @@ html, body {
   -webkit-backdrop-filter: none !important;
 }
 #global-nav-link, .global-nav-bar a.logout-link {
-  border-radius: 8px !important;
-  transition: background-color 140ms ease !important;
+  border-radius: 6px !important;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 #global-nav-link:hover, .global-nav-bar a.logout-link:hover {
   background-color: var(--c-hover) !important;
 }
 #global-nav-link > #badgeTotal > .badge {
-  top: 1px !important;
-  right: 1px !important;
+  top: 2px !important;
+  right: 2px !important;
   border-radius: 999px !important;
   min-width: 15px !important;
   height: 15px !important;
   line-height: 15px !important;
   padding: 0 4px !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   font-weight: 600 !important;
   background-color: var(--c-accent) !important;
-  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35) !important;
+  box-shadow: none !important;
 }
 #global-list-tools {
-  border-radius: 11px !important;
+  border-radius: 8px !important;
   border: 1px solid var(--c-border) !important;
   background: var(--c-card) !important;
-  box-shadow: var(--c-box-shadow) !important;
+  box-shadow: none !important;
   padding: 6px !important;
 }
 #content_listContainer > li,
 #announcementList > li,
 #listContainer,
 table.datagrid {
-  border-radius: 13px !important;
+  border-radius: 8px !important;
   border-color: var(--c-border) !important;
-  box-shadow: var(--c-box-shadow) !important;
+  box-shadow: none !important;
 }
 #courseMenuPalette_contents > li:not(.divider) > a {
-  border-radius: 8px !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  border-radius: 6px !important;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 #courseMenuPalette_contents > li:not(.divider) > a:hover {
   background-color: var(--c-hover) !important;
 }
 input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
 select, textarea {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   border-color: var(--c-border) !important;
-  transition: border-color 140ms ease, box-shadow 140ms ease !important;
+  transition: border-color 160ms ease !important;
 }
 input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):focus,
 select:focus, textarea:focus {
   border-color: var(--c-accent) !important;
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+  box-shadow: none !important;
   outline: none !important;
 }
 button, .button-1, .button-2, input[type=submit], input[type=button] {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 `;
 
     const desktopWorkbenchCourseHomeStyles = `
 #column0 {
-  width: min(21%, 232px) !important;
+  width: min(20%, 224px) !important;
   background-color: var(--c-sidebar) !important;
   border-right: 1px solid var(--c-border) !important;
-  padding: 12px 10px 24px !important;
+  padding: 20px 14px 28px !important;
   box-sizing: border-box !important;
 }
 #column0:after {
@@ -230,19 +237,17 @@ button, .button-1, .button-2, input[type=submit], input[type=button] {
   display: none !important;
 }
 #column0 > div:first-child {
-  padding: 4px !important;
+  padding: 0 !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 #column0 > div:first-child h2 {
   background: transparent !important;
-  font-size: 11.5px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
   color: var(--c-subtitle) !important;
-  padding: 4px 10px 10px !important;
+  padding: 0 10px 12px !important;
   margin: 0 0 8px !important;
   border-bottom: 1px solid var(--c-border) !important;
 }
@@ -258,13 +263,13 @@ button, .button-1, .button-2, input[type=submit], input[type=button] {
 #column0 .portlet .portletList li a {
   display: flex !important;
   align-items: center !important;
-  padding: 8px 11px !important;
-  border-radius: 8px !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
+  padding: 9px 10px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
   color: var(--c-text) !important;
   text-decoration: none !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 #column0 .portlet .portletList li a:hover {
   background-color: var(--c-hover) !important;
@@ -275,79 +280,75 @@ button, .button-1, .button-2, input[type=submit], input[type=button] {
   display: none !important;
 }
 #column1 {
-  margin-left: calc(min(21%, 232px) + 22px) !important;
-  padding: 18px 0 32px !important;
+  margin-left: calc(min(20%, 224px) + 32px) !important;
+  padding: 28px 0 40px !important;
 }
 #column2 {
-  margin-left: 16px !important;
-  margin-right: 22px !important;
-  padding: 18px 0 32px !important;
+  margin-left: 24px !important;
+  margin-right: 32px !important;
+  padding: 28px 0 40px !important;
 }
 #column1 .portlet, #column2 .portlet {
   border: 1px solid var(--c-border) !important;
-  border-radius: 14px !important;
+  border-radius: 8px !important;
   background-color: var(--c-card) !important;
-  box-shadow: var(--c-box-shadow) !important;
-  padding: 18px 20px !important;
+  box-shadow: none !important;
+  padding: 24px 28px !important;
   margin-top: 0 !important;
-  margin-bottom: 16px !important;
+  margin-bottom: 20px !important;
 }
 #column1 .portlet h2, #column2 .portlet h2 {
-  display: flex !important;
-  align-items: center !important;
-  gap: 9px !important;
+  display: block !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  font-size: 15px !important;
+  font-size: 17px !important;
   font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.015em !important;
   color: var(--c-title) !important;
   background: transparent !important;
-  padding: 0 0 12px !important;
-  margin: 0 0 12px !important;
+  padding: 0 0 14px !important;
+  margin: 0 0 14px !important;
   border-bottom: 1px solid var(--c-border) !important;
 }
 #column1 .portlet h2:before, #column2 .portlet h2:before {
-  content: "" !important;
-  display: inline-block !important;
-  width: 6px !important;
-  height: 6px !important;
-  border-radius: 50% !important;
-  background: var(--c-accent) !important;
-  flex-shrink: 0 !important;
+  content: none !important;
+  display: none !important;
 }
 #column1 .collapsible h3, #column1 .courseRole {
-  font-size: 12px !important;
-  font-weight: 500 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
   color: var(--c-subtitle) !important;
-  margin: 0 0 8px !important;
+  margin: 0 0 10px !important;
 }
 #column1 .portlet ul.portletList-img, #column2 .portlet ul.portletList-img {
   padding-left: 0 !important;
-  margin: 0 -8px !important;
+  margin: 0 !important;
   list-style: none !important;
 }
 .containerPortal > div:not(:first-child) .portlet .portletList-img > li {
-  padding: 7px 10px !important;
-  border-radius: 9px !important;
-  margin-bottom: 2px !important;
-  border: 1px solid transparent !important;
-  transition: background-color 140ms ease, border-color 140ms ease !important;
+  padding: 10px 8px !important;
+  border-radius: 6px !important;
+  margin-bottom: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--c-border) !important;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.containerPortal > div:not(:first-child) .portlet .portletList-img > li:last-child {
+  border-bottom: none !important;
 }
 .containerPortal > div:not(:first-child) .portlet .portletList-img > li:hover {
   background-color: var(--c-hover) !important;
-  border-color: var(--c-border) !important;
 }
 .containerPortal > div:not(:first-child) .portlet .portletList-img > li > a {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   color: var(--c-title) !important;
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
   font-weight: 500 !important;
-  line-height: 1.45 !important;
+  line-height: 1.5 !important;
   text-decoration: none !important;
-  transition: color 140ms ease !important;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .containerPortal > div:not(:first-child) .portlet .portletList-img > li:hover > a {
   color: var(--c-link) !important;
@@ -362,29 +363,27 @@ button, .button-1, .button-2, input[type=submit], input[type=button] {
   line-height: 1 !important;
   color: var(--c-subtitle) !important;
   opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 140ms ease, transform 140ms ease, color 140ms ease !important;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .containerPortal > div:not(:first-child) .portlet .portletList-img > li:hover > a:after {
   opacity: 1 !important;
-  transform: translateX(0) !important;
   color: var(--c-link) !important;
 }
 #column2 .collapsible div, #column2 .collapsible h3 {
-  font-size: 13px !important;
+  font-size: 14px !important;
   line-height: 1.65 !important;
 }
 #column2 .collapsible a {
   color: var(--c-title) !important;
   text-decoration: none !important;
-  transition: color 140ms ease !important;
+  transition: color 160ms ease !important;
 }
 #column2 .collapsible a:hover {
   color: var(--c-link) !important;
 }
 #column2 .more-link a, .portlet .more-link a {
   color: var(--c-link) !important;
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
 }
 `;
@@ -395,7 +394,7 @@ body:has(#navigationPane) #breadcrumbs {
   float: none !important;
   height: auto !important;
   min-height: 0 !important;
-  padding: 0 28px !important;
+  padding: 0 36px !important;
   margin: 60px 0 0 min(25%, 300px) !important;
   width: calc(100% - min(25%, 300px)) !important;
   box-sizing: border-box !important;
@@ -404,12 +403,12 @@ body:has(#navigationPane) #breadcrumbs {
   background-color: var(--c-background) !important;
 }
 body:has(#navigationPane) #breadcrumbs .coursePath {
-  padding: 12px 0 2px !important;
+  padding: 18px 0 0 !important;
   margin: 0 !important;
 }
 body:has(#navigationPane) #breadcrumbs span {
   font-size: 13px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   color: var(--c-subtitle) !important;
   animation: none !important;
 }
@@ -420,59 +419,72 @@ body:has(#navigationPane):not(:has(#breadcrumbs)) #contentPanel {
   margin-top: 60px !important;
 }
 body:has(#navigationPane) #pageTitleDiv {
-  padding: 14px 28px 10px !important;
+  padding: 16px 36px 14px !important;
   margin: 0 !important;
   background: transparent !important;
+  border-bottom: 1px solid var(--c-border) !important;
 }
 body:has(#navigationPane) #pageTitleHeader {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
+  display: block !important;
   background: transparent !important;
   color: var(--c-title) !important;
   padding: 0 !important;
   border-radius: 0 !important;
-  font-size: 20px !important;
+  font-size: 22px !important;
   font-weight: 600 !important;
-  letter-spacing: -0.015em !important;
+  letter-spacing: -0.02em !important;
 }
 body:has(#navigationPane) #pageTitleHeader::before {
-  content: "" !important;
-  display: inline-block !important;
-  width: 4px !important;
-  height: 18px !important;
-  border-radius: 2px !important;
-  background: var(--c-accent) !important;
+  content: none !important;
+  display: none !important;
 }
 body:has(#navigationPane) #pageTitleHeader * {
   color: var(--c-title) !important;
 }
 body:has(#navigationPane) #containerdiv {
-  padding: 8px 28px 32px !important;
+  padding: 22px 36px 40px !important;
   box-sizing: border-box !important;
 }
 body:has(#navigationPane) #announcementList > li {
-  border-radius: 14px !important;
-  padding: 20px 24px !important;
-  margin-bottom: 16px !important;
+  border-radius: 8px !important;
+  padding: 24px 28px !important;
+  margin-bottom: 18px !important;
   border: 1px solid var(--c-border) !important;
   background: var(--c-card) !important;
-  box-shadow: var(--c-box-shadow) !important;
+  box-shadow: none !important;
+}
+body:has(#navigationPane) #announcementList > li > .announcementInfo {
+  position: static !important;
+  height: auto !important;
+  margin: 8px 0 14px !important;
+  gap: 14px !important;
+}
+body:has(#navigationPane) #announcementList > li > .announcementInfo > p {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  color: var(--c-subtitle) !important;
+}
+body:has(#navigationPane) #announcementList > li > .details {
+  margin: 10px 0 0 !important;
 }
 `;
 
     const desktopWorkbenchElectiveStyles = `
 body > table:first-of-type td,
 body > #scopeOneSpan > table:first-of-type td {
-  backdrop-filter: blur(14px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   background-color: var(--c-navbar) !important;
   border-bottom: 1px solid var(--c-border) !important;
+  box-shadow: none !important;
 }
 #menu li:not(:first-child) a {
-  padding: 6px 11px !important;
-  border-radius: 8px !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 #menu li:not(:first-child) a:hover {
   background: var(--c-hover) !important;
@@ -484,13 +496,13 @@ body > #scopeOneSpan > table:first-of-type td {
 }
 body > table:not(:first-of-type),
 body > table:last-of-type {
-  width: min(1440px, calc(100vw - 48px)) !important;
+  width: min(1440px, calc(100vw - 56px)) !important;
 }
 body:not(:has(*[background="/elective2008/resources/images/11-1.png"])) > table:nth-of-type(2),
 body:not(:has(*[background="/elective2008/resources/images/11-1.png"])) > table.datagrid {
-  margin-top: 16px !important;
-  border-radius: 14px !important;
-  box-shadow: var(--c-box-shadow) !important;
+  margin-top: 20px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
 }
 body > table:last-of-type td:after {
   content: none !important;
@@ -500,26 +512,28 @@ body > table:last-of-type td:after {
 
     const desktopWorkbenchAuthStyles = `
 html.pku-art-dark body {
-  background: radial-gradient(680px circle at 50% 18%, rgba(196, 30, 58, 0.14), transparent 68%), #0F1117 !important;
+  background: #191919 !important;
 }
 html.pku-art-light body {
-  background: radial-gradient(680px circle at 50% 18%, rgba(166, 16, 40, 0.06), transparent 68%), #F7F8FB !important;
+  background: #F5F5F5 !important;
 }
-.single_col_panel, .login_stu {
-  border-radius: 16px !important;
+.single_col_panel, .login_stu,
+html.pku-art-dark .login_stu, html.pku-art-light .login_stu {
+  border-radius: 8px !important;
   border: 1px solid var(--c-border) !important;
+  border-top: 2px solid var(--c-accent) !important;
   background-color: var(--c-card) !important;
-  box-shadow: var(--c-box-shadow) !important;
+  box-shadow: none !important;
 }
 .single_col_panel {
-  width: 340px !important;
-  padding: 96px 28px 28px !important;
+  width: 360px !important;
+  padding: 100px 32px 32px !important;
 }
 .single_col_panel input[type=submit] {
-  border-radius: 9px !important;
+  border-radius: 6px !important;
   background-color: var(--c-pku) !important;
   font-weight: 600 !important;
-  transition: background-color 140ms ease !important;
+  transition: background-color 160ms ease !important;
 }
 .single_col_panel input[type=submit]:hover {
   background-color: var(--c-accent) !important;

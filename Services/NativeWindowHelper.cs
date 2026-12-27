@@ -40,13 +40,13 @@ public static class NativeWindowHelper
         DwmSetWindowAttribute(handle, DwmwaWindowCornerPreference, ref cornerPref, sizeof(int));
 
         // Match exact frame background color (COLORREF = 0x00BBGGRR)
-        // Dark: #0B0C10 -> 0x00100C0B, Light: #F3F4F7 -> 0x00F7F4F3
-        var captionColor = isDark ? 0x00100C0B : 0x00F7F4F3;
+        // Dark: #141414 -> 0x00141414, Light: #FAFAFA -> 0x00FAFAFA
+        var captionColor = isDark ? 0x00141414 : 0x00FAFAFA;
         DwmSetWindowAttribute(handle, DwmwaCaptionColor, ref captionColor, sizeof(int));
 
-        // Subtle outer border matching the Obsidian / Alabaster palette
-        // Dark: #242936 -> 0x00362924, Light: #CDD4E0 -> 0x00E0D4CD
-        var borderColor = isDark ? 0x00362924 : 0x00E0D4CD;
+        // Crisp neutral architectural outer border
+        // Dark: #2E2E2E -> 0x002E2E2E, Light: #D4D4D4 -> 0x00D4D4D4
+        var borderColor = isDark ? 0x002E2E2E : 0x00D4D4D4;
         DwmSetWindowAttribute(handle, DwmwaBorderColor, ref borderColor, sizeof(int));
     }
 

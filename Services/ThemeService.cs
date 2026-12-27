@@ -4,10 +4,10 @@ using System.Windows.Media;
 namespace PKUDesktop.Services;
 
 /// <summary>
-/// Dynamic WPF ResourceDictionary palette for the unified Modern Workbench aesthetic:
-/// - Dark: Obsidian Graphite (deep neutral slate layers, hairline rims, restrained Yanyuan crimson)
-/// - Light: Crisp Alabaster (soft cool-neutral frame with pure floating cards &amp; refined crimson accent)
-/// Every brush is bound via DynamicResource so toggling themes updates the entire app instantly.
+/// Dynamic WPF ResourceDictionary palette for the Matte Architectural aesthetic:
+/// - Dark: Architectural Ink (pure neutral matte charcoal surfaces, crisp 1px hairlines, dignified Yanyuan crimson)
+/// - Light: Architectural Paper (pure white &amp; warm-neutral alabaster surfaces, high-contrast ink, dignified crimson)
+/// Zero frosted glass, zero neon tint, zero decorative glow.
 /// </summary>
 public static class ThemeService
 {
@@ -18,66 +18,66 @@ public static class ThemeService
 
         if (isDark)
         {
-            SetBrush(res, "WindowBgBrush", "#0B0C10");
-            SetBrush(res, "SidebarBgBrush", "#0B0C10");
-            SetBrush(res, "ContentBgBrush", "#0F1117");
-            SetBrush(res, "SurfaceBgBrush", "#12141B");
-            SetBrush(res, "SurfaceElevatedBrush", "#171A23");
-            SetBrush(res, "SurfaceHoverBrush", "#1E222E");
-            SetBrush(res, "InputBgBrush", "#0D0F14");
-            SetBrush(res, "BorderSubtleBrush", "#1D212B");
-            SetBrush(res, "BorderStrongBrush", "#2B3140");
-            SetBrush(res, "BorderHairlineBrush", "#14FFFFFF");
-            SetBrush(res, "TextPrimaryBrush", "#F0F2F7");
-            SetBrush(res, "TextSecondaryBrush", "#98A1B3");
-            SetBrush(res, "TextMutedBrush", "#636B7E");
-            SetBrush(res, "NavHoverBgBrush", "#151822");
-            SetBrush(res, "NavActiveBgBrush", "#1B1519");
-            SetBrush(res, "NavActiveBorderBrush", "#3A1E26");
+            SetBrush(res, "WindowBgBrush", "#141414");
+            SetBrush(res, "SidebarBgBrush", "#141414");
+            SetBrush(res, "ContentBgBrush", "#191919");
+            SetBrush(res, "SurfaceBgBrush", "#1C1C1C");
+            SetBrush(res, "SurfaceElevatedBrush", "#1F1F1F");
+            SetBrush(res, "SurfaceHoverBrush", "#262626");
+            SetBrush(res, "InputBgBrush", "#141414");
+            SetBrush(res, "BorderSubtleBrush", "#262626");
+            SetBrush(res, "BorderStrongBrush", "#363636");
+            SetBrush(res, "BorderHairlineBrush", "#262626");
+            SetBrush(res, "TextPrimaryBrush", "#F2F2F2");
+            SetBrush(res, "TextSecondaryBrush", "#A3A3A3");
+            SetBrush(res, "TextMutedBrush", "#707070");
+            SetBrush(res, "NavHoverBgBrush", "#1E1E1E");
+            SetBrush(res, "NavActiveBgBrush", "#232323");
+            SetBrush(res, "NavActiveBorderBrush", "#232323");
             SetBrush(res, "NavActiveTextBrush", "#FFFFFF");
-            SetBrush(res, "NavActiveIndicatorBrush", "#E11D48");
-            SetBrush(res, "AccentBrush", "#C41E3A");
-            SetBrush(res, "AccentHoverBrush", "#DC2645");
-            SetBrush(res, "AccentSoftBrush", "#271419");
-            SetBrush(res, "AccentTextBrush", "#FB7185");
-            SetBrush(res, "StatusBarBgBrush", "#0B0C10");
-            SetBrush(res, "TabInactiveBgBrush", "#13161E");
-            SetBrush(res, "TabActiveBgBrush", "#1B1F2B");
-            SetBrush(res, "CacheDotBrush", "#34D399");
-            SetBrush(res, "CloseHoverBgBrush", "#E11D48");
-            SetBrush(res, "ToggleTrackOffBrush", "#242936");
-            SetBrush(res, "ToggleKnobBrush", "#F1F3F7");
+            SetBrush(res, "NavActiveIndicatorBrush", "#B81D33");
+            SetBrush(res, "AccentBrush", "#A8162B");
+            SetBrush(res, "AccentHoverBrush", "#BE1D35");
+            SetBrush(res, "AccentSoftBrush", "#26181A");
+            SetBrush(res, "AccentTextBrush", "#E06C7D");
+            SetBrush(res, "StatusBarBgBrush", "#141414");
+            SetBrush(res, "TabInactiveBgBrush", "#141414");
+            SetBrush(res, "TabActiveBgBrush", "#1F1F1F");
+            SetBrush(res, "CacheDotBrush", "#52A87A");
+            SetBrush(res, "CloseHoverBgBrush", "#C42B1C");
+            SetBrush(res, "ToggleTrackOffBrush", "#303030");
+            SetBrush(res, "ToggleKnobBrush", "#F2F2F2");
         }
         else
         {
-            SetBrush(res, "WindowBgBrush", "#F2F4F7");
-            SetBrush(res, "SidebarBgBrush", "#F2F4F7");
+            SetBrush(res, "WindowBgBrush", "#FAFAFA");
+            SetBrush(res, "SidebarBgBrush", "#FAFAFA");
             SetBrush(res, "ContentBgBrush", "#FFFFFF");
-            SetBrush(res, "SurfaceBgBrush", "#E9ECF2");
+            SetBrush(res, "SurfaceBgBrush", "#F2F2F2");
             SetBrush(res, "SurfaceElevatedBrush", "#FFFFFF");
-            SetBrush(res, "SurfaceHoverBrush", "#E2E6EE");
+            SetBrush(res, "SurfaceHoverBrush", "#EBEBEB");
             SetBrush(res, "InputBgBrush", "#FFFFFF");
-            SetBrush(res, "BorderSubtleBrush", "#E1E5ED");
-            SetBrush(res, "BorderStrongBrush", "#CBD2DF");
-            SetBrush(res, "BorderHairlineBrush", "#D9FFFFFF");
-            SetBrush(res, "TextPrimaryBrush", "#131722");
-            SetBrush(res, "TextSecondaryBrush", "#525B6E");
-            SetBrush(res, "TextMutedBrush", "#8993A6");
-            SetBrush(res, "NavHoverBgBrush", "#E7EBF2");
-            SetBrush(res, "NavActiveBgBrush", "#FFFFFF");
-            SetBrush(res, "NavActiveBorderBrush", "#DCE1EB");
-            SetBrush(res, "NavActiveTextBrush", "#131722");
-            SetBrush(res, "NavActiveIndicatorBrush", "#A61028");
-            SetBrush(res, "AccentBrush", "#A61028");
-            SetBrush(res, "AccentHoverBrush", "#BE1631");
-            SetBrush(res, "AccentSoftBrush", "#FBECEF");
-            SetBrush(res, "AccentTextBrush", "#A61028");
-            SetBrush(res, "StatusBarBgBrush", "#F2F4F7");
-            SetBrush(res, "TabInactiveBgBrush", "#E7EBF2");
+            SetBrush(res, "BorderSubtleBrush", "#E5E5E5");
+            SetBrush(res, "BorderStrongBrush", "#D0D0D0");
+            SetBrush(res, "BorderHairlineBrush", "#E5E5E5");
+            SetBrush(res, "TextPrimaryBrush", "#141414");
+            SetBrush(res, "TextSecondaryBrush", "#595959");
+            SetBrush(res, "TextMutedBrush", "#8C8C8C");
+            SetBrush(res, "NavHoverBgBrush", "#F0F0F0");
+            SetBrush(res, "NavActiveBgBrush", "#EDEDED");
+            SetBrush(res, "NavActiveBorderBrush", "#EDEDED");
+            SetBrush(res, "NavActiveTextBrush", "#111111");
+            SetBrush(res, "NavActiveIndicatorBrush", "#8F001A");
+            SetBrush(res, "AccentBrush", "#8F001A");
+            SetBrush(res, "AccentHoverBrush", "#A80E2A");
+            SetBrush(res, "AccentSoftBrush", "#F7EBED");
+            SetBrush(res, "AccentTextBrush", "#8F001A");
+            SetBrush(res, "StatusBarBgBrush", "#FAFAFA");
+            SetBrush(res, "TabInactiveBgBrush", "#F5F5F5");
             SetBrush(res, "TabActiveBgBrush", "#FFFFFF");
-            SetBrush(res, "CacheDotBrush", "#10B981");
-            SetBrush(res, "CloseHoverBgBrush", "#E11D48");
-            SetBrush(res, "ToggleTrackOffBrush", "#CFD5E1");
+            SetBrush(res, "CacheDotBrush", "#2E8B57");
+            SetBrush(res, "CloseHoverBgBrush", "#C42B1C");
+            SetBrush(res, "ToggleTrackOffBrush", "#D4D4D4");
             SetBrush(res, "ToggleKnobBrush", "#FFFFFF");
         }
     }

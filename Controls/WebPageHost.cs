@@ -694,7 +694,7 @@ public sealed class WebPageHost : Grid, IDisposable
         var cfg = _configGetter();
         var darkBg = cfg.Theme == "dark" && cfg.WebDarkModeSync;
         _webView.DefaultBackgroundColor = darkBg
-            ? System.Drawing.Color.FromArgb(255, 15, 17, 23) // #0F1117
+            ? System.Drawing.Color.FromArgb(255, 25, 25, 25) // #191919
             : System.Drawing.Color.White;
     }
 

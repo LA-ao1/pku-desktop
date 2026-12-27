@@ -195,8 +195,8 @@ public static class ScriptEngine
     }
 
     const bg = isPkuArtNativeHost && currentPkuArtEnabled
-      ? (dark ? "#0F1117" : "#F7F8FB")
-      : "#0F1117";
+      ? (dark ? "#191919" : "#FFFFFF")
+      : "#191919";
 
     if (!document.getElementById(ANTI_FLASH_ID)) {
       const style = document.createElement("style");
@@ -288,19 +288,19 @@ public static class ScriptEngine
         `;
       }
     } else if (host === "course.pku.edu.cn") {
-      const modalBg = dark ? "#151822" : "#FFFFFF";
-      const menuBg = dark ? "#171A24" : "#FFFFFF";
-      const inputBg = dark ? "#0D0F14" : "#FFFFFF";
-      const modalText = dark ? "#F0F2F7" : "#131722";
-      const modalBorder = dark ? "rgba(255, 255, 255, 0.1)" : "#DCE1EB";
-      const linkColor = dark ? "#FB7185" : "#A61028";
+      const modalBg = dark ? "#1F1F1F" : "#FFFFFF";
+      const menuBg = dark ? "#1F1F1F" : "#FFFFFF";
+      const inputBg = dark ? "#141414" : "#FFFFFF";
+      const modalText = dark ? "#F2F2F2" : "#141414";
+      const modalBorder = dark ? "#2E2E2E" : "#E5E5E5";
+      const linkColor = dark ? "#E06C7D" : "#8F001A";
       css += `
         div.lb-wrapper {
           background-color: ${modalBg} !important;
           border: 1px solid ${modalBorder} !important;
-          border-radius: 14px !important;
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
-          padding: 20px 24px !important;
+          border-radius: 8px !important;
+          box-shadow: none !important;
+          padding: 22px 26px !important;
           max-height: 82vh !important;
           overflow-y: auto !important;
           box-sizing: border-box !important;
@@ -311,14 +311,14 @@ public static class ScriptEngine
         div.lb-wrapper a { color: ${linkColor} !important; text-decoration: underline !important; }
         div.lb-wrapper #agree_button, div.lb-wrapper button, div.lb-wrapper input[type="submit"],
         div.lb-wrapper input[type="button"], div.lb-wrapper .button-1 {
-          background: #C41E3A !important; color: #FFFFFF !important; border: none !important;
-          border-radius: 8px !important; padding: 8px 22px !important; font-size: 14px !important;
+          background: #A8162B !important; color: #FFFFFF !important; border: none !important;
+          border-radius: 6px !important; padding: 8px 22px !important; font-size: 14px !important;
           font-weight: 600 !important; cursor: pointer !important;
         }
-        div.lb-wrapper #agree_button:hover, div.lb-wrapper button:hover, div.lb-wrapper .button-1:hover { background: #DC2645 !important; }
-        .cmdiv, .contextMenuContainer, .menuContainer, .popupMenu, .ui-tooltip, .qtip { border-radius: 12px !important; background-color: ${menuBg} !important; color: ${modalText} !important; border: 1px solid ${modalBorder} !important; box-shadow: 0 12px 32px rgba(0,0,0,.42) !important; }
+        div.lb-wrapper #agree_button:hover, div.lb-wrapper button:hover, div.lb-wrapper .button-1:hover { background: #BE1D35 !important; }
+        .cmdiv, .contextMenuContainer, .menuContainer, .popupMenu, .ui-tooltip, .qtip { border-radius: 8px !important; background-color: ${menuBg} !important; color: ${modalText} !important; border: 1px solid ${modalBorder} !important; box-shadow: none !important; }
         .cmdiv a, .cmdiv li, .contextMenuContainer a, .contextMenuContainer li, .contextMenuContainer span, .contextMenuContainer div { color: ${modalText} !important; }
-        select, textarea, input[type="text"], input[type="password"], input[type="search"], .cm-input { border-radius: 8px !important; background-color: ${inputBg} !important; color: ${modalText} !important; border-color: ${modalBorder} !important; }
+        select, textarea, input[type="text"], input[type="password"], input[type="search"], .cm-input { border-radius: 6px !important; background-color: ${inputBg} !important; color: ${modalText} !important; border-color: ${modalBorder} !important; }
         option { background-color: ${menuBg} !important; color: ${modalText} !important; }
       `;
     } else if (host === "www.lib.pku.edu.cn" || host.endsWith(".lib.pku.edu.cn")) {
@@ -515,9 +515,9 @@ public static class ScriptEngine
       `;
       if (dark) {
         css += `
-          .navbar a:not(.btn-pku), .navbar-nav .nav-link { color: #E6EDF3 !important; }
-          .card, .card-header, .card-footer, .panel, .table, .list-group-item { background-color: #151822 !important; color: #ECEFF4 !important; border-color: rgba(255,255,255,.08) !important; }
-          .table tr:hover td { background-color: #1D2230 !important; }
+          .navbar a:not(.btn-pku), .navbar-nav .nav-link { color: #F2F2F2 !important; }
+          .card, .card-header, .card-footer, .panel, .table, .list-group-item { background-color: #1F1F1F !important; color: #F2F2F2 !important; border-color: #2C2C2C !important; box-shadow: none !important; }
+          .table tr:hover td { background-color: #262626 !important; }
         `;
       }
     } else if (host === "treehole.pku.edu.cn") {

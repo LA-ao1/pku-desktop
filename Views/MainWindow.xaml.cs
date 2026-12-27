@@ -332,9 +332,9 @@ public partial class MainWindow : Window
     {
         var indicator = new Border
         {
-            Width = 3,
-            Height = 16,
-            CornerRadius = new CornerRadius(1.5),
+            Width = 2.5,
+            Height = 18,
+            CornerRadius = new CornerRadius(1.25),
             HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(0, 0, 0, 0),
@@ -348,11 +348,11 @@ public partial class MainWindow : Window
         {
             vectorIcon = new System.Windows.Shapes.Path
             {
-                Width = 15,
-                Height = 15,
+                Width = 15.5,
+                Height = 15.5,
                 Stretch = Stretch.Uniform,
                 Data = Geometry.Parse(geomData),
-                StrokeThickness = 1.55,
+                StrokeThickness = 1.5,
                 StrokeStartLineCap = PenLineCap.Round,
                 StrokeEndLineCap = PenLineCap.Round,
                 StrokeLineJoin = PenLineJoin.Round,
@@ -364,7 +364,7 @@ public partial class MainWindow : Window
             {
                 Width = 22,
                 Height = 22,
-                Margin = new Thickness(8, 0, 0, 0),
+                Margin = new Thickness(9, 0, 0, 0),
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
                 Children = { vectorIcon },
@@ -378,7 +378,7 @@ public partial class MainWindow : Window
                 Width = 22,
                 FontSize = 14.5,
                 TextAlignment = TextAlignment.Center,
-                Margin = new Thickness(8, 0, 0, 0),
+                Margin = new Thickness(9, 0, 0, 0),
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
             };
@@ -387,18 +387,18 @@ public partial class MainWindow : Window
         var titleText = new TextBlock
         {
             Text = site.Name,
-            FontSize = 13.5,
-            Margin = new Thickness(9, 0, 4, 0),
+            FontSize = 14,
+            Margin = new Thickness(10, 0, 4, 0),
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis,
         };
 
         var cacheDot = new Ellipse
         {
-            Width = 5.5,
-            Height = 5.5,
+            Width = 5,
+            Height = 5,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(4, 0, 4, 0),
+            Margin = new Thickness(4, 0, 5, 0),
             Visibility = Visibility.Collapsed,
             ToolTip = "已保活于内存，点击 0ms 瞬切",
         };
@@ -437,13 +437,12 @@ public partial class MainWindow : Window
         {
             Content = grid,
             ToolTip = tip,
-            Height = 36,
+            Height = 38,
             Margin = new Thickness(0, 1.5, 0, 1.5),
             Padding = new Thickness(6, 0, 6, 0),
             HorizontalContentAlignment = System.Windows.HorizontalAlignment.Stretch,
             Cursor = System.Windows.Input.Cursors.Hand,
-            BorderThickness = new Thickness(1),
-            BorderBrush = System.Windows.Media.Brushes.Transparent,
+            BorderThickness = new Thickness(0),
             Background = System.Windows.Media.Brushes.Transparent,
         };
 
@@ -494,9 +493,7 @@ public partial class MainWindow : Window
     {
         var template = new ControlTemplate(typeof(System.Windows.Controls.Button));
         var borderFactory = new FrameworkElementFactory(typeof(Border), "Bd");
-        borderFactory.SetValue(Border.CornerRadiusProperty, new CornerRadius(8));
-        borderFactory.SetValue(Border.BorderThicknessProperty, new Thickness(1));
-        borderFactory.SetValue(Border.BorderBrushProperty, System.Windows.Media.Brushes.Transparent);
+        borderFactory.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
         borderFactory.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
         borderFactory.SetBinding(Border.PaddingProperty, new System.Windows.Data.Binding("Padding") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
 
@@ -513,7 +510,6 @@ public partial class MainWindow : Window
         var activeMulti = new MultiTrigger();
         activeMulti.Conditions.Add(new Condition(FrameworkElement.TagProperty, "Active"));
         activeMulti.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("NavActiveBgBrush")) { TargetName = "Bd" });
-        activeMulti.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension("NavActiveBorderBrush")) { TargetName = "Bd" });
         activeMulti.Setters.Add(new Setter(System.Windows.Controls.Control.ForegroundProperty, new DynamicResourceExtension("NavActiveTextBrush")));
 
         template.Triggers.Add(hoverTrigger);
@@ -844,6 +840,11 @@ public partial class MainWindow : Window
 
     private void ContentCardInner_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (ContentCornerRadius <= 0)
+        {
+            ContentCardInner.Clip = null;
+            return;
+        }
         ContentCardInner.Clip = new RectangleGeometry(
             new Rect(0, 0, e.NewSize.Width, e.NewSize.Height),
             ContentCornerRadius,
@@ -886,7 +887,7 @@ public partial class MainWindow : Window
 
             var pill = new Border
             {
-                CornerRadius = new CornerRadius(7),
+                CornerRadius = new CornerRadius(5),
                 Padding = new Thickness(10, 4, 6, 4),
                 Margin = new Thickness(0, 0, 4, 0),
                 Cursor = System.Windows.Input.Cursors.Hand,
@@ -896,18 +897,6 @@ public partial class MainWindow : Window
             pill.SetResourceReference(Border.BorderBrushProperty, isSelected ? "BorderStrongBrush" : "BorderSubtleBrush");
 
             var row = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
-            if (isSelected)
-            {
-                var dot = new Ellipse
-                {
-                    Width = 5,
-                    Height = 5,
-                    Margin = new Thickness(0, 0, 6, 0),
-                    VerticalAlignment = VerticalAlignment.Center,
-                };
-                dot.SetResourceReference(Shape.FillProperty, "NavActiveIndicatorBrush");
-                row.Children.Add(dot);
-            }
 
             var label = new TextBlock
             {
@@ -1016,15 +1005,14 @@ public partial class MainWindow : Window
 
     private void ApplySidebarCollapsed(bool collapsed)
     {
-        var width = collapsed ? 64 : 232;
+        var width = collapsed ? 60 : 224;
         SidebarColumn.Width = new GridLength(width);
         TopbarBrandColumn.Width = new GridLength(width);
-        BrandHeaderGrid.Margin = collapsed ? new Thickness(8, 0, 8, 0) : new Thickness(14, 0, 10, 0);
-        SidebarInnerGrid.Margin = collapsed ? new Thickness(8, 2, 8, 10) : new Thickness(10, 2, 10, 10);
+        BrandHeaderGrid.Margin = collapsed ? new Thickness(8, 0, 8, 0) : new Thickness(16, 0, 10, 0);
+        SidebarInnerGrid.Margin = collapsed ? new Thickness(8, 12, 8, 12) : new Thickness(10, 12, 10, 12);
 
         BrandBadge.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
         BrandTextPanel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
-        WorkspaceSectionLabel.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
 
         Grid.SetColumn(CollapseButton, collapsed ? 0 : 2);
         Grid.SetColumnSpan(CollapseButton, collapsed ? 3 : 1);
@@ -1039,7 +1027,7 @@ public partial class MainWindow : Window
             if (visual.IconElement is FrameworkElement fe)
             {
                 Grid.SetColumnSpan(fe, collapsed ? 3 : 1);
-                fe.Margin = collapsed ? new Thickness(0) : new Thickness(8, 0, 0, 0);
+                fe.Margin = collapsed ? new Thickness(0) : new Thickness(9, 0, 0, 0);
                 fe.HorizontalAlignment = collapsed
                     ? System.Windows.HorizontalAlignment.Center
                     : System.Windows.HorizontalAlignment.Left;
@@ -1094,7 +1082,7 @@ public partial class MainWindow : Window
     {
         var isDark = _config.Theme == "dark";
         ThemeIconPath.Data = Geometry.Parse(isDark ? SunIconGeometry : MoonIconGeometry);
-        ThemeButton.ToolTip = isDark ? "切换到浅色模式（晨曦素绢）" : "切换到深色模式（曜石深空）";
+        ThemeButton.ToolTip = isDark ? "切换到浅色模式（素纸墨韵）" : "切换到深色模式（静谧墨石）";
     }
 
     private void UpdateCredentialBadge()
@@ -1105,19 +1093,17 @@ public partial class MainWindow : Window
                 ? (_config.AutoSubmitEnabled ? "自动登录" : "自动填表")
                 : "手动填表";
             CredentialBadgeText.Text = mode;
-            CredentialDot.Fill = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#22C55E"));
         }
         else
         {
             CredentialBadgeText.Text = "未设凭据";
-            CredentialDot.Fill = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F59E0B"));
         }
         UpdateSystemBadgeTooltip();
     }
 
     private void UpdateCacheBadge()
     {
-        CacheBadgeText.Text = $"{_lru.CachedCount}/{_config.MaxCachedModules}";
+        CacheBadgeText.Text = $"缓存 {_lru.CachedCount}/{_config.MaxCachedModules}";
         UpdateSystemBadgeTooltip();
     }
 

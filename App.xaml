@@ -4,44 +4,44 @@
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>
         <ResourceDictionary>
-            <!-- Default Obsidian Graphite brushes (overwritten dynamically by ThemeService on startup) -->
-            <SolidColorBrush x:Key="WindowBgBrush" Color="#0B0C10" />
-            <SolidColorBrush x:Key="SidebarBgBrush" Color="#0B0C10" />
-            <SolidColorBrush x:Key="ContentBgBrush" Color="#0F1117" />
-            <SolidColorBrush x:Key="SurfaceBgBrush" Color="#12141B" />
-            <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="#171A23" />
-            <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#1E222E" />
-            <SolidColorBrush x:Key="InputBgBrush" Color="#0D0F14" />
-            <SolidColorBrush x:Key="BorderSubtleBrush" Color="#1D212B" />
-            <SolidColorBrush x:Key="BorderStrongBrush" Color="#2B3140" />
-            <SolidColorBrush x:Key="BorderHairlineBrush" Color="#14FFFFFF" />
-            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F0F2F7" />
-            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#98A1B3" />
-            <SolidColorBrush x:Key="TextMutedBrush" Color="#636B7E" />
-            <SolidColorBrush x:Key="NavHoverBgBrush" Color="#151822" />
-            <SolidColorBrush x:Key="NavActiveBgBrush" Color="#1B1519" />
-            <SolidColorBrush x:Key="NavActiveBorderBrush" Color="#3A1E26" />
+            <!-- Default Architectural Ink brushes (overwritten dynamically by ThemeService on startup) -->
+            <SolidColorBrush x:Key="WindowBgBrush" Color="#141414" />
+            <SolidColorBrush x:Key="SidebarBgBrush" Color="#141414" />
+            <SolidColorBrush x:Key="ContentBgBrush" Color="#191919" />
+            <SolidColorBrush x:Key="SurfaceBgBrush" Color="#1C1C1C" />
+            <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="#1F1F1F" />
+            <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#262626" />
+            <SolidColorBrush x:Key="InputBgBrush" Color="#141414" />
+            <SolidColorBrush x:Key="BorderSubtleBrush" Color="#262626" />
+            <SolidColorBrush x:Key="BorderStrongBrush" Color="#363636" />
+            <SolidColorBrush x:Key="BorderHairlineBrush" Color="#262626" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2F2F2" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A3A3A3" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#707070" />
+            <SolidColorBrush x:Key="NavHoverBgBrush" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="NavActiveBgBrush" Color="#232323" />
+            <SolidColorBrush x:Key="NavActiveBorderBrush" Color="#232323" />
             <SolidColorBrush x:Key="NavActiveTextBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="NavActiveIndicatorBrush" Color="#E11D48" />
-            <SolidColorBrush x:Key="AccentBrush" Color="#C41E3A" />
-            <SolidColorBrush x:Key="AccentHoverBrush" Color="#DC2645" />
-            <SolidColorBrush x:Key="AccentSoftBrush" Color="#271419" />
-            <SolidColorBrush x:Key="AccentTextBrush" Color="#FB7185" />
-            <SolidColorBrush x:Key="StatusBarBgBrush" Color="#0B0C10" />
-            <SolidColorBrush x:Key="TabInactiveBgBrush" Color="#13161E" />
-            <SolidColorBrush x:Key="TabActiveBgBrush" Color="#1B1F2B" />
-            <SolidColorBrush x:Key="CacheDotBrush" Color="#34D399" />
-            <SolidColorBrush x:Key="CloseHoverBgBrush" Color="#E11D48" />
-            <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#242936" />
-            <SolidColorBrush x:Key="ToggleKnobBrush" Color="#F1F3F7" />
+            <SolidColorBrush x:Key="NavActiveIndicatorBrush" Color="#B81D33" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#A8162B" />
+            <SolidColorBrush x:Key="AccentHoverBrush" Color="#BE1D35" />
+            <SolidColorBrush x:Key="AccentSoftBrush" Color="#26181A" />
+            <SolidColorBrush x:Key="AccentTextBrush" Color="#E06C7D" />
+            <SolidColorBrush x:Key="StatusBarBgBrush" Color="#141414" />
+            <SolidColorBrush x:Key="TabInactiveBgBrush" Color="#141414" />
+            <SolidColorBrush x:Key="TabActiveBgBrush" Color="#1F1F1F" />
+            <SolidColorBrush x:Key="CacheDotBrush" Color="#52A87A" />
+            <SolidColorBrush x:Key="CloseHoverBgBrush" Color="#C42B1C" />
+            <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#303030" />
+            <SolidColorBrush x:Key="ToggleKnobBrush" Color="#F2F2F2" />
 
-            <!-- Modern Refined Button -->
+            <!-- Architectural Flat Button -->
             <Style x:Key="ModernButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="Padding" Value="14,7" />
+                <Setter Property="Padding" Value="15,7" />
                 <Setter Property="FontSize" Value="13.5" />
                 <Setter Property="FontWeight" Value="Medium" />
                 <Setter Property="Cursor" Value="Hand" />
@@ -53,7 +53,7 @@
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="8"
+                                    CornerRadius="6"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -75,21 +75,18 @@
                 </Setter>
             </Style>
 
-            <!-- Primary Yanyuan Crimson CTA Button -->
+            <!-- Solid Matte Crimson Primary Button -->
             <Style x:Key="AccentButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
                 <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
                 <Setter Property="Foreground" Value="White" />
-                <Setter Property="BorderBrush" Value="#26FFFFFF" />
-                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderThickness" Value="0" />
                 <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="8"
+                                    CornerRadius="6"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
@@ -109,13 +106,13 @@
                 </Setter>
             </Style>
 
-            <!-- Borderless Topbar / Chrome Icon Button -->
+            <!-- Flat Borderless Topbar Icon Button -->
             <Style x:Key="ControlIconButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Width" Value="30" />
-                <Setter Property="Height" Value="28" />
+                <Setter Property="Width" Value="32" />
+                <Setter Property="Height" Value="30" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -124,7 +121,7 @@
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    CornerRadius="7">
+                                    CornerRadius="5">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -149,7 +146,7 @@
                                 </MultiTrigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-                                    <Setter Property="Opacity" Value="0.4" />
+                                    <Setter Property="Opacity" Value="0.38" />
                                     <Setter Property="Cursor" Value="Arrow" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
@@ -158,21 +155,19 @@
                 </Setter>
             </Style>
 
-            <!-- Custom Titlebar Window Caption Button (Minimize / Maximize) -->
+            <!-- Clean Flush Window Caption Button (Minimize / Maximize) -->
             <Style x:Key="WindowCaptionButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Width" Value="36" />
-                <Setter Property="Height" Value="28" />
+                <Setter Property="Width" Value="42" />
+                <Setter Property="Height" Value="42" />
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="Focusable" Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="Bd"
-                                    Background="{TemplateBinding Background}"
-                                    CornerRadius="7">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -189,14 +184,12 @@
                 </Setter>
             </Style>
 
-            <!-- Custom Titlebar Close Button -->
+            <!-- Clean Flush Window Close Button -->
             <Style x:Key="WindowCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowCaptionButtonStyle}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="Bd"
-                                    Background="{TemplateBinding Background}"
-                                    CornerRadius="7">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -205,7 +198,7 @@
                                     <Setter Property="Foreground" Value="White" />
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
-                                    <Setter TargetName="Bd" Property="Opacity" Value="0.86" />
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -213,13 +206,41 @@
                 </Setter>
             </Style>
 
-            <!-- Ghost Sidebar Footer Utility Button -->
+            <!-- Quiet Flat Text Action Button (for Topbar status / download) -->
+            <Style x:Key="TopbarTextButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="9,5" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="5"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavHoverBgBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Flat Sidebar Footer Utility Button -->
             <Style x:Key="SidebarFooterButtonStyle" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-                <Setter Property="BorderBrush" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="Padding" Value="9,7" />
+                <Setter Property="Padding" Value="10,8" />
                 <Setter Property="FontSize" Value="13.5" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
                 <Setter Property="Cursor" Value="Hand" />
@@ -228,7 +249,7 @@
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    CornerRadius="8"
+                                    CornerRadius="6"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="Center" />
@@ -247,40 +268,7 @@
                 </Setter>
             </Style>
 
-            <!-- Subtle Topbar Status / Action Pill Button -->
-            <Style x:Key="TopbarPillButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="{DynamicResource SurfaceBgBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="Padding" Value="10,4" />
-                <Setter Property="Height" Value="28" />
-                <Setter Property="FontSize" Value="12.5" />
-                <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <Border x:Name="Bd"
-                                    Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="14"
-                                    Padding="{TemplateBinding Padding}">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <!-- Modern TextBox -->
+            <!-- Architectural Flat TextBox -->
             <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
                 <Setter Property="Background" Value="{DynamicResource InputBgBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -297,7 +285,7 @@
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="8">
+                                    CornerRadius="6">
                                 <ScrollViewer x:Name="PART_ContentHost" Margin="2,0" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -313,7 +301,7 @@
                 </Setter>
             </Style>
 
-            <!-- Modern PasswordBox -->
+            <!-- Architectural Flat PasswordBox -->
             <Style x:Key="ModernPasswordBoxStyle" TargetType="PasswordBox">
                 <Setter Property="Background" Value="{DynamicResource InputBgBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -330,7 +318,7 @@
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="8">
+                                    CornerRadius="6">
                                 <ScrollViewer x:Name="PART_ContentHost" Margin="2,0" VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
@@ -346,10 +334,10 @@
                 </Setter>
             </Style>
 
-            <!-- Modern Pill Toggle Switch Style (for CheckBox in Settings) -->
+            <!-- Clean Toggle Switch Style (for Settings) -->
             <Style x:Key="ToggleSwitchCheckBoxStyle" TargetType="CheckBox">
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-                <Setter Property="FontSize" Value="13.5" />
+                <Setter Property="FontSize" Value="14" />
                 <Setter Property="Margin" Value="0,6" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -363,7 +351,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <ContentPresenter Grid.Column="0"
-                                                  Margin="0,0,14,0"
+                                                  Margin="0,0,16,0"
                                                   VerticalAlignment="Center"
                                                   HorizontalAlignment="Left"
                                                   RecognizesAccessKey="True" />
@@ -373,8 +361,6 @@
                                         Height="22"
                                         CornerRadius="11"
                                         Background="{DynamicResource ToggleTrackOffBrush}"
-                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                        BorderThickness="1"
                                         VerticalAlignment="Center">
                                     <Border x:Name="Knob"
                                             Width="16"
@@ -383,21 +369,17 @@
                                             Background="{DynamicResource ToggleKnobBrush}"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Center"
-                                            Margin="2,0,2,0" />
+                                            Margin="3,0,3,0" />
                                 </Border>
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsChecked" Value="True">
                                     <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}" />
-                                    <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                                     <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
                                     <Setter TargetName="Knob" Property="Background" Value="White" />
                                 </Trigger>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                                </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Opacity" Value="0.42" />
+                                    <Setter Property="Opacity" Value="0.4" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -405,7 +387,7 @@
                 </Setter>
             </Style>
 
-            <!-- Modern Rounded Theme-Aware CheckBox -->
+            <!-- Standard CheckBox -->
             <Style TargetType="CheckBox">
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                 <Setter Property="FontSize" Value="13.5" />
@@ -424,7 +406,7 @@
                                         Grid.Column="0"
                                         Width="18"
                                         Height="18"
-                                        CornerRadius="5"
+                                        CornerRadius="4"
                                         Margin="0,1,9,0"
                                         VerticalAlignment="Center"
                                         Background="{DynamicResource InputBgBrush}"
@@ -462,7 +444,7 @@
                 </Setter>
             </Style>
 
-            <!-- Rounded ComboBox -->
+            <!-- Flat Architectural ComboBox -->
             <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
                 <Setter Property="Background" Value="{DynamicResource InputBgBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -487,7 +469,7 @@
                                                     Background="{TemplateBinding Background}"
                                                     BorderBrush="{TemplateBinding BorderBrush}"
                                                     BorderThickness="1"
-                                                    CornerRadius="8" />
+                                                    CornerRadius="6" />
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource TextMutedBrush}" />
@@ -531,7 +513,7 @@
                                     <Border Background="{DynamicResource SurfaceElevatedBrush}"
                                             BorderBrush="{DynamicResource BorderStrongBrush}"
                                             BorderThickness="1"
-                                            CornerRadius="9"
+                                            CornerRadius="6"
                                             Padding="4"
                                             Margin="0,4,0,0"
                                             MinWidth="{TemplateBinding ActualWidth}"
@@ -552,7 +534,6 @@
                 </Setter>
             </Style>
 
-            <!-- Rounded ComboBox Item -->
             <Style x:Key="ModernComboBoxItemStyle" TargetType="ComboBoxItem">
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                 <Setter Property="Background" Value="Transparent" />
@@ -564,7 +545,7 @@
                         <ControlTemplate TargetType="ComboBoxItem">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    CornerRadius="7"
+                                    CornerRadius="5"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="Center" />
@@ -585,9 +566,9 @@
                 </Setter>
             </Style>
 
-            <!-- Rounded ListBox -->
+            <!-- Architectural ListBox -->
             <Style x:Key="ModernListBoxStyle" TargetType="ListBox">
-                <Setter Property="Background" Value="{DynamicResource SurfaceBgBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
@@ -599,7 +580,7 @@
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="10"
+                                    CornerRadius="8"
                                     Padding="{TemplateBinding Padding}">
                                 <ScrollViewer Focusable="False">
                                     <ItemsPresenter />
@@ -610,7 +591,6 @@
                 </Setter>
             </Style>
 
-            <!-- Rounded ListBox Item -->
             <Style x:Key="ModernListBoxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
                 <Setter Property="Background" Value="Transparent" />
@@ -623,9 +603,7 @@
                         <ControlTemplate TargetType="ListBoxItem">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    BorderBrush="Transparent"
-                                    BorderThickness="1"
-                                    CornerRadius="8"
+                                    CornerRadius="5"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                   VerticalAlignment="Center" />
@@ -637,7 +615,6 @@
                                 </Trigger>
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavActiveBgBrush}" />
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource NavActiveBorderBrush}" />
                                     <Setter Property="Foreground" Value="{DynamicResource NavActiveTextBrush}" />
                                     <Setter Property="FontWeight" Value="SemiBold" />
                                 </Trigger>
@@ -666,7 +643,7 @@
                             <Border Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="10"
+                                    CornerRadius="6"
                                     Padding="{TemplateBinding Padding}">
                                 <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
                             </Border>
@@ -686,7 +663,7 @@
                         <ControlTemplate TargetType="MenuItem">
                             <Border x:Name="Bd"
                                     Background="{TemplateBinding Background}"
-                                    CornerRadius="6"
+                                    CornerRadius="4"
                                     Padding="{TemplateBinding Padding}"
                                     Margin="1">
                                 <ContentPresenter ContentSource="Header"
@@ -717,7 +694,7 @@
                 </Setter>
             </Style>
 
-            <!-- Theme-Aware Sleek ToolTip -->
+            <!-- Crisp Flat ToolTip -->
             <Style TargetType="ToolTip">
                 <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -725,14 +702,14 @@
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Padding" Value="9,6" />
                 <Setter Property="FontSize" Value="12.5" />
-                <Setter Property="HasDropShadow" Value="True" />
+                <Setter Property="HasDropShadow" Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ToolTip">
                             <Border Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="8"
+                                    CornerRadius="5"
                                     Padding="{TemplateBinding Padding}">
                                 <ContentPresenter />
                             </Border>
@@ -741,7 +718,7 @@
                 </Setter>
             </Style>
 
-            <!-- Slim theme-aware ScrollBar -->
+            <!-- Slim Flat ScrollBar -->
             <Style TargetType="ScrollBar">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Width" Value="7" />
@@ -767,7 +744,7 @@
                                                 <ControlTemplate TargetType="Thumb">
                                                     <Border x:Name="ThumbBorder"
                                                             Background="{DynamicResource BorderStrongBrush}"
-                                                            CornerRadius="3.5"
+                                                            CornerRadius="3"
                                                             Margin="1" />
                                                     <ControlTemplate.Triggers>
                                                         <Trigger Property="IsMouseOver" Value="True">
@@ -805,13 +782,13 @@
                 </Setter>
             </Style>
 
-            <!-- Card Section Container -->
+            <!-- Editorial Flat Card Section -->
             <Style x:Key="SettingsCardStyle" TargetType="Border">
                 <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="12" />
-                <Setter Property="Padding" Value="18,16" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="20,18" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>
