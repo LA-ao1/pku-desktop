@@ -521,6 +521,23 @@ public static class ScriptEngine
         `;
       }
     } else if (host === "treehole.pku.edu.cn") {
+      const gBg = dark ? "#191919" : "#F6F7F9";
+      const gCard = dark ? "#1F1F1F" : "#FFFFFF";
+      const gHeaderBg = dark ? "#242424" : "#FAFAFB";
+      const gHover = dark ? "#262626" : "#F8F9FB";
+      const gInsetBg = dark ? "#171717" : "#F3F4F6";
+      const gChipBg = dark ? "#262626" : "#F2F4F7";
+      const gBorder = dark ? "#2E2E2E" : "#E5E7EB";
+      const gDivider = dark ? "#282828" : "#EFEFF2";
+      const gText = dark ? "#F2F2F2" : "#141414";
+      const gSubText = dark ? "#A8A8A8" : "#595959";
+      const gMuted = dark ? "#787878" : "#8C8C8C";
+      const gAccent = dark ? "#C8233A" : "#8F001A";
+      const gAccentHover = dark ? "#D92B44" : "#A80E2A";
+      const gAccentText = dark ? "#E87888" : "#8F001A";
+      const gAccentSoft = dark ? "rgba(200,35,58,.15)" : "rgba(143,0,26,.08)";
+      const gAccentBorder = dark ? "rgba(232,120,136,.28)" : "rgba(143,0,26,.18)";
+      const gShadow = dark ? "0 2px 12px rgba(0,0,0,.24)" : "0 2px 10px rgba(15,23,42,.05)";
       css += `
         .flow-item, .box-item, .sidebar-content, .control-bar { border-radius: 14px !important; }
         .tag, .el-tag, .topic-tag { border-radius: 999px !important; }
@@ -528,6 +545,58 @@ public static class ScriptEngine
         .backToOldFix { position: fixed !important; right: 26px !important; bottom: 18px !important; top: auto !important; width: 28px !important; opacity: 0.85 !important; transition: opacity .18s ease, transform .18s ease !important; z-index: 6 !important; }
         .backToOldFix:hover { opacity: 1 !important; transform: translateY(-1px) !important; }
         .backToOldFix img { width: 100% !important; height: auto !important; display: block !important; border-radius: 7px !important; box-shadow: 0 4px 12px rgba(0,0,0,.32) !important; }
+
+        /* PKU Treehole Grades (/pc/grades) — Matte Architectural Polish */
+        .grades_container { background-color: ${gBg} !important; color: ${gText} !important; padding: 0 24px 56px !important; box-sizing: border-box !important; }
+        .grades_container .container_box { max-width: 820px !important; margin: 0 auto !important; padding-top: 20px !important; }
+        .grades_container .controller-bar { display: flex !important; justify-content: flex-end !important; align-items: center !important; padding: 0 !important; margin: 0 0 14px !important; }
+        .grades_container .controller-bar a { display: inline-flex !important; align-items: center !important; gap: 6px !important; padding: 7px 16px !important; border-radius: 999px !important; font-size: 13.5px !important; font-weight: 500 !important; color: ${gText} !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; text-decoration: none !important; cursor: pointer !important; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease !important; }
+        .grades_container .controller-bar a:hover { background-color: ${gAccentSoft} !important; border-color: ${gAccentBorder} !important; color: ${gAccentText} !important; }
+        .grades_container .controller-bar a:active { transform: scale(.98); }
+        .grades_container .controller-bar-tip { margin: 0 0 16px !important; padding: 10px 14px !important; border-radius: 10px !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; color: ${gSubText} !important; font-size: 12.5px !important; line-height: 1.55 !important; text-align: left !important; }
+        .grades_container .osu-frame { margin: 28px auto 0 !important; padding: 48px 28px !important; border-radius: 16px !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; box-shadow: ${gShadow} !important; color: ${gText} !important; }
+        .grades_container .osu-button { width: auto !important; height: auto !important; min-width: 152px !important; margin: 0 0 14px !important; padding: 12px 34px !important; border-radius: 999px !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: .04em !important; background-color: ${gAccent} !important; color: #FFFFFF !important; border: 1px solid transparent !important; text-shadow: none !important; box-shadow: 0 4px 14px ${dark ? "rgba(200,35,58,.32)" : "rgba(143,0,26,.24)"} !important; transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease !important; }
+        .grades_container .osu-button:hover { background-color: ${gAccentHover} !important; transform: translateY(-1px) !important; }
+        .grades_container .osu-button:active { transform: scale(.98) !important; }
+        .grades_container .osu-button:disabled { opacity: .6 !important; transform: none !important; }
+        .grades_container .osu-text { margin: 0 !important; font-size: 13.5px !important; color: ${gSubText} !important; }
+        .grades_container .viewer { font-size: 15px !important; padding-bottom: 24px !important; }
+        .grades_container .semester-block { margin: 0 0 18px !important; border-radius: 14px !important; overflow: hidden !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; box-shadow: ${gShadow} !important; }
+        .grades_container .semester-block > *:first-child { position: sticky !important; top: 0 !important; z-index: 10 !important; background-color: ${gHeaderBg} !important; border: none !important; border-bottom: 1px solid ${gBorder} !important; }
+        .grades_container .semester-block > *:first-child .layout-row { padding: 12px 20px !important; align-items: center !important; color: ${gText} !important; text-shadow: none !important; }
+        .grades_container .semester-block > *:first-child .layout-vertical.ml-20 { margin-left: 0 !important; }
+        .grades_container .semester-block > *:first-child .layout-vertical.ml-20 .layout-vertical-up { display: inline-flex !important; align-items: center !important; gap: 10px !important; font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: .01em !important; color: ${gText} !important; }
+        .grades_container .semester-block > *:first-child .layout-vertical.ml-20 .layout-vertical-up::before { content: "" !important; width: 3.5px !important; height: 15px !important; border-radius: 999px !important; background-color: ${gAccent} !important; flex-shrink: 0 !important; }
+        .grades_container .semester-block > *:first-child .layout-row-right { flex: 0 0 auto !important; }
+        .grades_container .semester-block > *:first-child .layout-vertical.mr-20 { margin-right: 0 !important; }
+        .grades_container .semester-block > *:first-child .layout-row-right .layout-vertical-up:not(:empty) { padding: 3px 10px !important; border-radius: 999px !important; font-size: 13px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums !important; color: ${gAccentText} !important; background-color: ${gAccentSoft} !important; border: 1px solid ${gAccentBorder} !important; }
+        .grades_container .semester-block > *:not(:first-child) { margin: 0 !important; background-color: transparent !important; border: none !important; border-bottom: 1px solid ${gDivider} !important; transition: background-color 140ms ease !important; }
+        .grades_container .semester-block > .course-row:last-child { border-bottom: none !important; }
+        .grades_container .course-row:hover { background-color: ${gHover} !important; }
+        .grades_container .course-row > .layout-row { padding: 15px 20px !important; gap: 16px !important; align-items: flex-start !important; cursor: pointer !important; color: ${gText} !important; text-shadow: none !important; }
+        .grades_container .course-row .layout-row-left { flex: 0 0 50px !important; width: 50px !important; margin-top: 0 !important; padding: 6px 4px !important; border-radius: 10px !important; background-color: ${gInsetBg} !important; border: 1px solid ${gDivider} !important; text-align: center !important; box-sizing: border-box !important; }
+        .grades_container .course-row .layout-row-left .layout-vertical-up { font-size: 16px !important; font-weight: 700 !important; line-height: 1.2 !important; font-variant-numeric: tabular-nums !important; color: ${gText} !important; }
+        .grades_container .course-row .layout-row-left .layout-vertical-down { font-size: 11px !important; margin-top: 2px !important; line-height: 1.2 !important; color: ${gMuted} !important; }
+        .grades_container .course-row .layout-row-middle { min-width: 0 !important; padding-top: 1px !important; }
+        .grades_container .course-row .layout-row-middle .layout-vertical-up { font-size: 15.5px !important; font-weight: 600 !important; line-height: 1.4 !important; color: ${gText} !important; }
+        .grades_container .course-row .layout-row-middle .layout-vertical-down { display: inline-block !important; margin-top: 6px !important; padding: 2px 9px !important; border-radius: 6px !important; font-size: 12px !important; font-weight: 500 !important; line-height: 1.5 !important; color: ${gSubText} !important; background-color: ${gChipBg} !important; border: 1px solid ${gDivider} !important; }
+        .grades_container .course-row .layout-vertical-extra { margin-top: 12px !important; padding: 12px 14px !important; border-radius: 10px !important; background-color: ${gInsetBg} !important; border: 1px solid ${gDivider} !important; font-size: 12.5px !important; line-height: 1.65 !important; color: ${gSubText} !important; }
+        .grades_container .course-row .layout-vertical-extra.layout-vertical-extra-show { max-height: none !important; overflow: visible !important; }
+        .grades_container .course-row .layout-vertical-extra > div { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; gap: 6px 18px !important; }
+        .grades_container .course-row .layout-vertical-extra p { margin: 0 !important; padding: 2px 0 !important; display: flex !important; align-items: baseline !important; gap: 4px !important; word-break: break-word !important; }
+        .grades_container .course-row .layout-vertical-extra b { flex: 0 0 auto !important; font-weight: 500 !important; color: ${gMuted} !important; }
+        .grades_container .course-row .layout-vertical-extra span { color: ${gText} !important; font-variant-numeric: tabular-nums !important; }
+        .grades_container .course-row .layout-vertical-extra a { color: ${gAccentText} !important; text-decoration: none !important; }
+        .grades_container .course-row .layout-row-right { flex: 0 0 auto !important; min-width: 64px !important; display: flex !important; justify-content: flex-end !important; align-items: center !important; padding-top: 2px !important; }
+        .grades_container .course-row .layout-row-right .layout-vertical-up { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 54px !important; padding: 5px 12px !important; border-radius: 9px !important; font-size: 15px !important; font-weight: 700 !important; font-variant-numeric: tabular-nums !important; white-space: nowrap !important; color: ${gAccentText} !important; background-color: ${gAccentSoft} !important; border: 1px solid ${gAccentBorder} !important; }
+        .grades_container .semester-block-bottom { margin-top: 18px !important; border-radius: 14px !important; overflow: hidden !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; box-shadow: ${gShadow} !important; }
+        .grades_container .semester-block-row { padding: 15px 22px !important; background-color: transparent !important; color: ${gText} !important; border: none !important; border-bottom: 1px solid ${gDivider} !important; }
+        .grades_container .semester-block-row:first-of-type { border-top: none !important; }
+        .grades_container .semester-block-row:last-of-type { border-bottom: none !important; }
+        .grades_container .semester-block-row .block-row-label:first-child { font-size: 14.5px !important; font-weight: 500 !important; color: ${gSubText} !important; }
+        .grades_container .semester-block-row .block-row-label:last-child { font-size: 20px !important; font-weight: 700 !important; font-variant-numeric: tabular-nums !important; color: ${gAccentText} !important; }
+        .grades_container .footer { margin: 20px 0 0 !important; padding-bottom: 24px !important; opacity: 1 !important; }
+        .grades_container .desTips { max-width: 100% !important; padding: 14px 18px !important; border-radius: 12px !important; background-color: ${gCard} !important; border: 1px solid ${gBorder} !important; font-size: 13px !important; line-height: 1.7 !important; color: ${gSubText} !important; }
       `;
       if (dark && !window.location.pathname.startsWith("/web")) {
         css += `

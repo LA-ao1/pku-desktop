@@ -105,6 +105,8 @@ public class CoreTests
         Assert.Contains(".wrap_mode06::before", bootstrap);
         Assert.Contains(".footer_3 .item", bootstrap);
         Assert.Contains(".backToOldFix", bootstrap);
+        Assert.Contains(".grades_container .semester-block", bootstrap);
+        Assert.Contains(".layout-vertical-extra.layout-vertical-extra-show", bootstrap);
         Assert.DoesNotContain(".banner_open_time { top:", bootstrap);
         Assert.Contains("border-radius: 14px", bootstrap);
         Assert.DoesNotContain("DarkReader", bootstrap);
